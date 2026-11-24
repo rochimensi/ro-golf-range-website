@@ -182,8 +182,10 @@ export function IconicPlacement() {
 export function IconicBand() {
   return (
     <div className="ic-band">
-      {/* intro: Iconic's logo, very large and centred, before the content (animated in pages/Academia.jsx) */}
-      <div className="ic-band-intro" aria-hidden="true"><img src={LOGO} alt="" width="318" height="104" /></div>
+      {/* intro: Iconic's bird flies in to the centre and away, before the content (animated in pages/Academia.jsx) */}
+      <div className="ic-band-intro" aria-hidden="true">
+        <span className="ic-bird"><img src="/img/iconic-bird.webp" alt="" width="227" height="249" /></span>
+      </div>
       <div className="ic-band-inner">
       <div className="ic-band-brand">
         <a href={ICONIC_URL} target="_blank" rel="noopener noreferrer" aria-label="Iconic Sports Agency (sitio web)"><Logo /></a>

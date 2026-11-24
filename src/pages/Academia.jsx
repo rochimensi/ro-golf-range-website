@@ -179,21 +179,33 @@ export default function Academia() {
     // (created further down) adds scroll space; measuring them after it keeps their start/end in the right place.
     gsap.to(fly, { p: 1, ease: 'none', onUpdate: place, scrollTrigger: { trigger: q('.ac-fp')[0], start: 'top 80%', end: 'bottom 40%', scrub: 0.8, refreshPriority: -1 } });
 
-    // ---- Iconic's red band (full width): opens from the centre, Iconic's logo appears very large in the middle
-    // and fades out, then the content arrives in order and the stats count up ----
+    // ---- Iconic's red band (full width): opens from the centre, Iconic's bird flies in to the middle, hovers and
+    // flies off, then the content arrives in order and the stats count up ----
     const band = q('.ic-band')[0];
     if (band) {
       const intro = band.querySelector('.ic-band-intro');
+      const bird = band.querySelector('.ic-bird');
+      const birdImg = bird.querySelector('img');
       const tlb = gsap.timeline({
         defaults: { ease: 'power3.out' },
         scrollTrigger: { trigger: band, start: 'top 70%', once: true, refreshPriority: -1 },
       });
       gsap.set(band.querySelector('.ic-band-inner'), { autoAlpha: 0 });
       tlb.fromTo(band, { clipPath: 'inset(0% 50% 0% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'expo.inOut', clearProps: 'clipPath' })
-        .fromTo(intro, { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.9 }, '-=0.45')
-        .to(intro, { opacity: 0, scale: 1.12, filter: 'blur(6px)', duration: 0.7, ease: 'power2.in' }, '+=0.55')
-        .set(band.querySelector('.ic-band-inner'), { autoAlpha: 1 })
-        .from(band.querySelector('.ic-band-brand .ic-logo'), { y: 30, opacity: 0, duration: 0.7 }, '-=0.15')
+        .set(intro, { opacity: 1 }, '-=0.5')
+        // glides in from the lower left, rising to the centre
+        .fromTo(bird, { xPercent: -260, yPercent: 70, rotation: -14, scale: 0.55, opacity: 0 },
+          { xPercent: 0, yPercent: 0, rotation: 0, scale: 1, opacity: 1, duration: 1.2, ease: 'power2.out' }, '<')
+        // wing beats: a quick squash and stretch of the picture while it glides
+        .fromTo(birdImg, { scaleY: 1 }, { scaleY: 0.86, scaleX: 1.04, duration: 0.16, ease: 'sine.inOut', yoyo: true, repeat: 5 }, '<')
+        // hovers for a moment
+        .to(bird, { yPercent: -8, duration: 0.45, ease: 'sine.inOut', yoyo: true, repeat: 1 })
+        // and flies off to the upper right, fading out
+        .to(bird, { xPercent: 240, yPercent: -90, rotation: -10, scale: 0.7, opacity: 0, duration: 0.85, ease: 'power2.in' })
+        .fromTo(birdImg, { scaleY: 1 }, { scaleY: 0.86, scaleX: 1.04, duration: 0.14, ease: 'sine.inOut', yoyo: true, repeat: 5 }, '<')
+        .set(intro, { opacity: 0 })
+        .set(band.querySelector('.ic-band-inner'), { autoAlpha: 1 }, '-=0.35')
+        .from(band.querySelector('.ic-band-brand .ic-logo'), { y: 30, opacity: 0, duration: 0.7 }, '<')
         .from(band.querySelectorAll('.ic-band-label, .ic-band-text, .ic-band-links > *'), { y: 24, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.45')
         .from(band.querySelector('.ic-discount'), { x: 48, opacity: 0, duration: 0.7 }, '<0.05')
         .from(band.querySelectorAll('.ic-band-stats li'), { y: 32, opacity: 0, duration: 0.6, stagger: 0.12 }, '<0.15');
