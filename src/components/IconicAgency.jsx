@@ -117,8 +117,9 @@ function Experiences() {
     const onScroll = () => {
       const cards = [...el.children];
       const left = el.scrollLeft;
+      const x0 = cards[0].offsetLeft;   // first card's position (after the track's left padding)
       let best = 0;
-      cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - el.offsetLeft - left) < Math.abs(cards[best].offsetLeft - el.offsetLeft - left)) best = i; });
+      cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - x0 - left) < Math.abs(cards[best].offsetLeft - x0 - left)) best = i; });
       // at the very end, the last card counts as active
       if (left + el.clientWidth >= el.scrollWidth - 4) best = cards.length - 1;
       setActive(best);
@@ -132,29 +133,32 @@ function Experiences() {
     const n = EXPERIENCES.length;
     const to = (i + n) % n;
     const card = el.children[to];
-    el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: 'smooth' });
+    el.scrollTo({ left: card.offsetLeft - el.children[0].offsetLeft, behavior: 'smooth' });
   };
 
   return (
     <div className="ic-exp" role="region" aria-roledescription="carousel" aria-label="Experiencias de deportistas">
-      <div className="ic-exp-head">
-        <div>
-          <p className="label">Experiencias</p>
-          <h3 className="ic-h3">Sueños reales. Historias reales.</h3>
-        </div>
-        <div className="ic-arrows">
-          <button type="button" onClick={() => go(active - 1)} aria-label="Anterior"><Chevron dir="left" /></button>
-          <button type="button" onClick={() => go(active + 1)} aria-label="Siguiente"><Chevron dir="right" /></button>
-        </div>
-      </div>
+      {/* centred heading, same layout as the home page's "Team building · Un día de golf para tu empresa" */}
+      <header className="ic-exp-head" data-reveal>
+        <p className="label">Experiencias</p>
+        <h3 className="display-l">Sueños reales. Historias reales.</h3>
+        <div className="rule mx" />
+        <p className="ic-exp-q">¿Cómo es llegar a una universidad de Estados Unidos?</p>
+        <p className="body-l">Conocé la experiencia de los deportistas que confiaron en Iconic Sports Agency.</p>
+      </header>
+      {/* full-bleed reel like the home page's brands reel (.emp-scene-in): first card lined up with the content */}
       <ul ref={track} className="ic-track">
         {EXPERIENCES.map((e, i) => <ExpCard key={e.name} e={e} i={i} />)}
       </ul>
-      <div className="ic-dots" role="tablist" aria-label="Elegir experiencia">
-        {EXPERIENCES.map((e, i) => (
-          <button key={e.name} type="button" role="tab" aria-selected={i === active} aria-label={e.name}
-            className={i === active ? 'on' : ''} onClick={() => go(i)} />
-        ))}
+      <div className="ic-controls">
+        <button type="button" className="ic-arrow" onClick={() => go(active - 1)} aria-label="Anterior"><Chevron dir="left" /></button>
+        <div className="ic-dots" role="tablist" aria-label="Elegir experiencia">
+          {EXPERIENCES.map((e, i) => (
+            <button key={e.name} type="button" role="tab" aria-selected={i === active} aria-label={e.name}
+              className={i === active ? 'on' : ''} onClick={() => go(i)} />
+          ))}
+        </div>
+        <button type="button" className="ic-arrow" onClick={() => go(active + 1)} aria-label="Siguiente"><Chevron dir="right" /></button>
       </div>
       <a className="ic-more" href={`${ICONIC_URL}experiencias/`} target="_blank" rel="noopener noreferrer">Ver todas las experiencias ↗</a>
     </div>
