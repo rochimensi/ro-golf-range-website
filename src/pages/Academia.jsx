@@ -10,7 +10,7 @@ import AutoplayVideo from '../components/AutoplayVideo.jsx';
 import ScrollHighlight from '../components/ScrollHighlight.jsx';
 import ParticleShape from '../components/ParticleShape.jsx';
 import Footer from '../sections/Footer.jsx';
-import { IconicSection, IconicLogoFrame } from '../components/IconicAgency.jsx';
+import { IconicLogoFrame, IconicDiscount, IconicPrograms, IconicPlacement } from '../components/IconicAgency.jsx';
 import './academia.css';
 
 const WA_LINK = `${WHATSAPP}?text=${encodeURIComponent('Hola! Quiero conversar con Omar sobre la opción de Becas Universitarias por Golf')}`;
@@ -255,7 +255,6 @@ export default function Academia() {
         <nav className="ac-bar-nav" aria-label="Secciones">
           <a href="#ensena" onClick={jump('ensena')}>Enseñanza</a>
           <a href="#college" onClick={jump('college')}>College Placement</a>
-          <a href="#iconic" onClick={jump('iconic')}>Iconic Sports Agency</a>
         </nav>
         <a className="btn gold ac-bar-cta" href={WA_LINK} target="_blank" rel="noopener noreferrer"><WaIcon />Conversá con Omar</a>
       </header>
@@ -289,7 +288,6 @@ export default function Academia() {
               <ol className="ac-hero-index">
                 <li><a href="#ensena" onClick={jump('ensena')}><span>01</span>Programa de enseñanza</a></li>
                 <li><a href="#college" onClick={jump('college')}><span>02</span>College Placement</a></li>
-                <li><a href="#iconic" onClick={jump('iconic')}><span>03</span>Iconic Sports Agency</a></li>
               </ol>
             </div>
             <Media m={MEDIA.hero} className="ac-hero-media ac-leaf" />
@@ -354,7 +352,7 @@ export default function Academia() {
           </div>
         </section>
 
-        {/* ============ COLLEGE PLACEMENT ============ */}
+        {/* ============ COLLEGE PLACEMENT (powered by Iconic Sports Agency) ============ */}
         <section id="college" className="ac-college vs cream">
           <div className="ac-wrap">
             <header className="ac-head" data-reveal>
@@ -385,7 +383,9 @@ export default function Academia() {
               <div className="ac-college-copy" data-reveal>
                 <p className="body-l"><b>ACADEMIA OMAR PERALTA</b> abre sus puertas a los estudiantes de escuelas que sueñan con llevar su pasión por el golf al siguiente nivel: <span className="ac-hl">obtener una beca universitaria internacional</span>, combinando la excelencia académica con la deportiva.</p>
                 <p className="body-l">Y lo hacemos de la mano de <b>ICONIC SPORTS AGENCY</b>, especialistas en College Placement: acompañan a cada golfista en el reclutamiento, las entrevistas con coaches, la admisión y la beca en universidades de Estados Unidos.</p>
-                <IconicLogoFrame onMore={jump('iconic')} />
+                <IconicLogoFrame />
+                <IconicDiscount />
+                <IconicPrograms />
               </div>
               <div className="ac-college-media ac-college-viz ac-viz-plain" data-reveal>
                 <ParticleShape tone="green" cycle={['globe', 'cap']} label="Un globo terráqueo que se transforma en un birrete de graduación" />
@@ -401,11 +401,11 @@ export default function Academia() {
               <p>Nuestra academia es un espacio donde se desarrollan <b>la técnica, la estrategia, la preparación física y mental, y la planificación competitiva</b>.</p>
               <p>Nos enfocamos en identificar, fomentar y potenciar el talento joven, bajo una mentalidad de alto rendimiento y con proyección internacional.</p>
             </div>
+
+            {/* College Placement powered by Iconic Sports Agency: stats, experiences, WhatsApp CTA */}
+            <IconicPlacement />
           </div>
         </section>
-
-        {/* ============ ICONIC SPORTS AGENCY (partner) ============ */}
-        <IconicSection />
 
         {/* ============ QUÉ TE OFRECEMOS ============ */}
         {/* Desktop: the section pins and the four offers slide in sideways, one full screen each, while a ball

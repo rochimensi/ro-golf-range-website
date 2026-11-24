@@ -26,21 +26,9 @@
 .ic-logo-frame-txt a { color:#a2231d; font-weight:700; text-decoration:none; border-bottom:1px solid transparent; transition:border-color .3s; }
 .ic-logo-frame-txt a:hover { border-color:currentColor; }
 
-/* ---------- Academia page section ---------- */
-.ac .ic-sec { background:#0a1f12; color:var(--brand-cream); }
-.ic-sec .label { color:var(--gold-light); }
-.ic-sec .body-l, .ic-sec p { color:var(--brand-cream); }
-.ic-x { color:var(--gold-deep); }
-.ic-intro { display:grid; grid-template-columns:minmax(0, 1.4fr) minmax(0, .6fr); gap:clamp(32px, 6vw, 96px); align-items:center; }
-.ic-intro .label { margin-bottom:var(--space-3); }
-.ic-programs { list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin-top:var(--space-6); }
+/* ---------- Academia page: College Placement (cream) ---------- */
+.ic-programs { list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin-top:var(--space-4); }
 .ic-programs li { padding:6px 14px; border:1px solid var(--hairline); border-radius:var(--radius-full); font-size:13px; color:var(--ink-muted); }
-.ic-logo-card { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--space-4); aspect-ratio:1; padding:var(--space-8);
-                border-radius:clamp(40px, 6vw, 90px) 0 clamp(40px, 6vw, 90px) 0; background:radial-gradient(circle at 30% 20%, #23412d, #102c1a 70%);
-                border:1px solid var(--gold-deep); text-decoration:none; color:var(--ink-muted); font-size:13px; letter-spacing:.12em; text-transform:uppercase;
-                transition:transform .4s, border-color .4s; }
-.ic-logo-card .ic-logo { height:auto; width:min(240px, 100%); }
-.ic-logo-card:hover { transform:translateY(-4px); color:var(--gold-light); }
 
 .ic-stats { list-style:none; display:grid; grid-template-columns:repeat(var(--n, 2), minmax(0, 1fr)); gap:1px; margin:clamp(48px, 7vw, 88px) 0;
             background:var(--hairline); border:1px solid var(--hairline); border-radius:var(--radius-md); overflow:hidden; }
@@ -83,7 +71,7 @@
 .ic-more { display:table; margin:var(--space-6) auto 0; }
 
 /* big CTA band */
-.ic-cta { margin-top:clamp(56px, 8vw, 104px); display:grid; grid-template-columns:minmax(0, 1.2fr) auto; gap:var(--space-8); align-items:center;
+.ic-cta { color:var(--brand-cream); margin-top:clamp(56px, 8vw, 104px); display:grid; grid-template-columns:minmax(0, 1.2fr) auto; gap:var(--space-8); align-items:center;
           padding:clamp(28px, 5vw, 64px); border-radius:clamp(40px, 6vw, 90px) 0 clamp(40px, 6vw, 90px) 0;
           background:linear-gradient(135deg, #1b3b26 0%, #102c1a 60%); border:1px solid var(--gold-deep); }
 .ic-cta-title { font-family:var(--font-display); font-weight:400; text-transform:uppercase; letter-spacing:.03em; font-size:clamp(28px, 3.4vw, 48px); line-height:1.05; margin-bottom:var(--space-3); }
@@ -116,9 +104,7 @@
 .ic-hl-ph figcaption span:last-child { font-size:14px; color:var(--ink-muted); }
 
 @media (max-width:980px) {
-  .ic-intro, .ic-cta, .ic-hl { grid-template-columns:1fr; }
-  .ic-logo-card { aspect-ratio:auto; padding:var(--space-8) var(--space-6); flex-direction:row; justify-content:space-between; }
-  .ic-logo-card .ic-logo { width:min(200px, 60%); }
+  .ic-cta, .ic-hl { grid-template-columns:1fr; }
   .ic-stats { grid-template-columns:repeat(2, minmax(0, 1fr)); }
   .ic-cta-actions { align-items:stretch; }
   .ic-hl-ph { min-height:0; aspect-ratio:4/3; }
@@ -132,6 +118,23 @@
   .ic-hl-stats { gap:var(--space-6); }
 }
 @media (prefers-reduced-motion:reduce) {
-  .ic-card-ph img, .ic-logo-card { transition:none; }
+  .ic-card-ph img, .ic-logo-frame-box { transition:none; }
   .ic-track { scroll-behavior:auto; }
 }
+
+/* on cream (College Placement section): the cards and the CTA panel stay dark green, the rest turns light */
+.ac-college.cream .ic-discount { color:var(--brand-green) !important; }
+.ac-college.cream .ic-discount b { color:#9a7a33; }
+.ac-college.cream .ic-programs li { border-color:rgba(16,44,26,.22); color:#4b5e4d; }
+.ic-light .ic-stats { background:rgba(16,44,26,.16); border-color:rgba(16,44,26,.16); }
+.ic-light .ic-stats li { background:var(--brand-cream); }
+.ic-light .ic-stat-n { background:linear-gradient(135deg, #9a7a33 0%, var(--gold-deep) 100%); -webkit-background-clip:text; background-clip:text; }
+.ac .ic-light .ic-stat-l { color:#4b5e4d; }
+.ic-light .ic-stat-tag { color:#9a7a33; }
+.ic-light .ic-exp-head .label { color:#4b5e4d; }
+.ic-light .ic-h3 { color:var(--brand-green); }
+.ic-light .ic-arrows button { color:var(--brand-green); }
+.ic-light .ic-dots button { background:rgba(16,44,26,.2); }
+.ic-light .ic-dots button.on { background:var(--gold-deep); }
+.ic-light .ic-more { color:#8a6d2b; }
+.ac .ic-light .ic-card-body blockquote { color:var(--brand-cream); }

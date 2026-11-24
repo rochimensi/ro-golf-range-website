@@ -67,21 +67,25 @@ const Logo = ({ className = '' }) => (
 );
 
 // Iconic's own brand frame: the white logo on their red (#A2231D). Meant for light (cream) backgrounds.
-export const IconicLogoFrame = ({ onMore }) => (
+export const IconicLogoFrame = () => (
   <div className="ic-logo-frame">
     <a className="ic-logo-frame-box" href={ICONIC_URL} target="_blank" rel="noopener noreferrer" aria-label="Iconic Sports Agency (sitio web)">
       <Logo />
     </a>
     <div className="ic-logo-frame-txt">
-      <span>Alianza College Placement</span>
-      {onMore
-        ? <a href="#iconic" onClick={onMore}>Conocé la alianza ↓</a>
-        : <a href={ICONIC_URL} target="_blank" rel="noopener noreferrer">iconicsportsagency.org ↗</a>}
+      <span>College Placement powered by</span>
+      <a href={ICONIC_URL} target="_blank" rel="noopener noreferrer">iconicsportsagency.org ↗</a>
     </div>
   </div>
 );
 
-const Discount = () => (
+export const IconicPrograms = () => (
+  <ul className="ic-programs" aria-label="Programas de Iconic Sports Agency">
+    {PROGRAMS.map((p) => <li key={p}>{p}</li>)}
+  </ul>
+);
+
+export const IconicDiscount = () => (
   <p className="ic-discount">
     <span className="ic-discount-tag">Beneficio</span>
     Descuento exclusivo para alumnos de la <b>Academia Omar Peralta</b>
@@ -189,35 +193,16 @@ function BigCta({ title = '¿Querés jugar al golf en una universidad de EE.UU.?
   );
 }
 
-/* ---------- Academia page: full section ---------- */
-export function IconicSection({ id = 'iconic' }) {
+/* ---------- Academia page: College Placement, powered by Iconic ----------
+   The College Placement section (pages/Academia.jsx, on cream) shows <IconicLogoFrame /> beside its copy and
+   ends with <IconicPlacement />: stats, experiences carousel and the big WhatsApp CTA. */
+export function IconicPlacement() {
   return (
-    <section id={id} className="vs ic-sec">
-      <div className="ac-wrap">
-        <div className="ic-intro">
-          <div className="ic-intro-copy" data-reveal>
-            <p className="label">Alianza College Placement</p>
-            <h2 className="ac-h2">Academia Omar Peralta <span className="ic-x">×</span> <span className="gold-text">Iconic Sports Agency</span></h2>
-            <p className="body-l">
-              Iconic es una agencia de Córdoba especializada en carreras deportivas: acompaña a jóvenes deportistas
-              de alto rendimiento en todo el proceso para llegar al deporte universitario en Estados Unidos, desde el
-              reclutamiento y las entrevistas con coaches hasta la admisión y la beca.
-            </p>
-            <Discount />
-            <ul className="ic-programs" aria-label="Programas de Iconic">
-              {PROGRAMS.map((p) => <li key={p}>{p}</li>)}
-            </ul>
-          </div>
-          <a className="ic-logo-card" href={ICONIC_URL} target="_blank" rel="noopener noreferrer" data-reveal>
-            <Logo />
-            <span>Visitar sitio ↗</span>
-          </a>
-        </div>
-        <Stats />
-        <Experiences />
-        <BigCta />
-      </div>
-    </section>
+    <div className="ic-light">
+      <Stats />
+      <Experiences />
+      <BigCta />
+    </div>
   );
 }
 
@@ -238,7 +223,7 @@ export function IconicHighlight() {
               La Academia Omar Peralta se une a <b>Iconic Sports Agency</b>, la agencia que acompaña a jóvenes golfistas
               en todo el proceso de College Placement: reclutamiento, entrevistas con coaches, admisión y beca universitaria.
             </p>
-            <Discount />
+            <IconicDiscount />
             <ul className="ic-hl-stats">
               {STATS.filter((s) => s.value != null).slice(0, 4).map((s) => (
                 <li key={s.label}><b>{s.value}{s.plus && '+'}</b><span>{s.label}</span></li>
