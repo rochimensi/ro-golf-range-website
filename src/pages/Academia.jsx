@@ -179,15 +179,21 @@ export default function Academia() {
     // (created further down) adds scroll space; measuring them after it keeps their start/end in the right place.
     gsap.to(fly, { p: 1, ease: 'none', onUpdate: place, scrollTrigger: { trigger: q('.ac-fp')[0], start: 'top 80%', end: 'bottom 40%', scrub: 0.8, refreshPriority: -1 } });
 
-    // ---- Iconic's red band: opens from the left, then its content arrives in order and the stats count up ----
+    // ---- Iconic's red band (full width): opens from the centre, Iconic's logo appears very large in the middle
+    // and fades out, then the content arrives in order and the stats count up ----
     const band = q('.ic-band')[0];
     if (band) {
+      const intro = band.querySelector('.ic-band-intro');
       const tlb = gsap.timeline({
         defaults: { ease: 'power3.out' },
-        scrollTrigger: { trigger: band, start: 'top 78%', once: true, refreshPriority: -1 },
+        scrollTrigger: { trigger: band, start: 'top 70%', once: true, refreshPriority: -1 },
       });
-      tlb.fromTo(band, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut', clearProps: 'clipPath' })
-        .from(band.querySelector('.ic-logo'), { y: 30, opacity: 0, duration: 0.7 }, '-=0.45')
+      gsap.set(band.querySelector('.ic-band-inner'), { autoAlpha: 0 });
+      tlb.fromTo(band, { clipPath: 'inset(0% 50% 0% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'expo.inOut', clearProps: 'clipPath' })
+        .fromTo(intro, { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.9 }, '-=0.45')
+        .to(intro, { opacity: 0, scale: 1.12, filter: 'blur(6px)', duration: 0.7, ease: 'power2.in' }, '+=0.55')
+        .set(band.querySelector('.ic-band-inner'), { autoAlpha: 1 })
+        .from(band.querySelector('.ic-band-brand .ic-logo'), { y: 30, opacity: 0, duration: 0.7 }, '-=0.15')
         .from(band.querySelectorAll('.ic-band-label, .ic-band-text, .ic-band-links > *'), { y: 24, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.45')
         .from(band.querySelector('.ic-discount'), { x: 48, opacity: 0, duration: 0.7 }, '<0.05')
         .from(band.querySelectorAll('.ic-band-stats li'), { y: 32, opacity: 0, duration: 0.6, stagger: 0.12 }, '<0.15');
