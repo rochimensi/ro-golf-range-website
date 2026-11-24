@@ -143,8 +143,6 @@
 .ic-light .ic-exp-head .label { color:var(--ic-red); }
 .ic-light .ic-h3 { color:#1d1d1b; }
 .ic-light .ic-h3::after { content:""; display:block; width:64px; height:3px; margin-top:var(--space-3); background:var(--ic-red); }
-.ic-light .ic-arrows button { border-color:var(--ic-red); color:var(--ic-red); }
-.ic-light .ic-arrows button:hover, .ic-light .ic-arrows button:focus-visible { background:var(--ic-red); color:#fff; }
 .ic-light .ic-dots button.on { background:var(--ic-red); }
 .ac .ic-light .ic-more { color:var(--ic-red); }
 
@@ -165,3 +163,16 @@
 .ic-light .ic-card.featured .ic-card-uni { color:rgba(255,255,255,.8) !important; }
 /* room for the card shadows inside the scrolling track */
 .ic-light .ic-track { padding:8px 0 40px; margin-bottom:-24px; }
+
+/* carousel arrows: solid Iconic-red discs with a drawn chevron */
+.ic-light .ic-arrows { gap:10px; }
+.ic-light .ic-arrows button { display:grid; place-items:center; width:52px; height:52px; padding:0; border:0; border-radius:50%;
+  background:var(--ic-red); color:#fff; box-shadow:0 10px 22px -10px rgba(162,35,29,.7);
+  transition:background .25s, transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .25s; }
+.ic-light .ic-arrows button svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; transition:transform .25s; }
+.ic-light .ic-arrows button:hover { background:var(--ic-red-dark); transform:translateY(-2px); box-shadow:0 14px 26px -10px rgba(162,35,29,.8); }
+.ic-light .ic-arrows button:first-child:hover svg { transform:translateX(-2px); }
+.ic-light .ic-arrows button:last-child:hover svg { transform:translateX(2px); }
+.ic-light .ic-arrows button:active { transform:scale(.94); }
+.ic-light .ic-arrows button:focus-visible { outline:2px solid var(--ic-red); outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { .ic-light .ic-arrows button, .ic-light .ic-arrows button svg { transition:none; } }

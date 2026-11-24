@@ -62,6 +62,10 @@ const WaIcon = () => (
   </svg>
 );
 
+const Chevron = ({ dir }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={dir === 'left' ? 'M14.5 6l-6 6 6 6' : 'M9.5 6l6 6-6 6'} /></svg>
+);
+
 const Logo = ({ className = '' }) => (
   <img className={`ic-logo ${className}`} src={LOGO} alt="Iconic Sports Agency" width="318" height="104" loading="lazy" />
 );
@@ -132,8 +136,8 @@ function Experiences() {
           <h3 className="ic-h3">Sueños reales. Historias reales.</h3>
         </div>
         <div className="ic-arrows">
-          <button type="button" onClick={() => go(active - 1)} aria-label="Anterior">←</button>
-          <button type="button" onClick={() => go(active + 1)} aria-label="Siguiente">→</button>
+          <button type="button" onClick={() => go(active - 1)} aria-label="Anterior"><Chevron dir="left" /></button>
+          <button type="button" onClick={() => go(active + 1)} aria-label="Siguiente"><Chevron dir="right" /></button>
         </div>
       </div>
       <ul ref={track} className="ic-track">
