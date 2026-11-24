@@ -188,25 +188,26 @@ export default function Academia() {
       const birdImg = bird.querySelector('img');
       const tlb = gsap.timeline({
         defaults: { ease: 'power3.out' },
-        scrollTrigger: { trigger: band, start: 'top 70%', once: true, refreshPriority: -1 },
+        // if the visitor scrolls past the band before the intro ends, finish it at once (content shown)
+        scrollTrigger: { trigger: band, start: 'top 85%', end: 'bottom 15%', once: true, refreshPriority: -1, onLeave: (st) => st.animation?.progress(1) },
       });
       gsap.set(band.querySelector('.ic-band-inner'), { autoAlpha: 0 });
-      tlb.fromTo(band, { clipPath: 'inset(0% 50% 0% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'expo.inOut', clearProps: 'clipPath' })
-        .set(intro, { opacity: 1 }, '-=0.5')
+      tlb.fromTo(band, { clipPath: 'inset(0% 50% 0% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.inOut', clearProps: 'clipPath' })
+        .set(intro, { opacity: 1 }, '-=0.45')
         // glides in from the lower left, rising to the centre
         .fromTo(bird, { xPercent: -260, yPercent: 70, rotation: -14, scale: 0.55, opacity: 0 },
-          { xPercent: 0, yPercent: 0, rotation: 0, scale: 1, opacity: 1, duration: 1.2, ease: 'power2.out' }, '<')
+          { xPercent: 0, yPercent: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.8, ease: 'power2.out' }, '<')
         // wing beats: a quick squash and stretch of the picture while it glides
-        .fromTo(birdImg, { scaleY: 1 }, { scaleY: 0.86, scaleX: 1.04, duration: 0.16, ease: 'sine.inOut', yoyo: true, repeat: 5 }, '<')
+        .fromTo(birdImg, { scaleY: 1 }, { scaleY: 0.86, scaleX: 1.04, duration: 0.13, ease: 'sine.inOut', yoyo: true, repeat: 5 }, '<')
         // hovers for a moment
-        .to(bird, { yPercent: -8, duration: 0.45, ease: 'sine.inOut', yoyo: true, repeat: 1 })
+        .to(bird, { yPercent: -8, duration: 0.25, ease: 'sine.inOut', yoyo: true, repeat: 1 })
         // and flies off to the upper right, fading out
-        .to(bird, { xPercent: 240, yPercent: -90, rotation: -10, scale: 0.7, opacity: 0, duration: 0.85, ease: 'power2.in' })
-        .fromTo(birdImg, { scaleY: 1 }, { scaleY: 0.86, scaleX: 1.04, duration: 0.14, ease: 'sine.inOut', yoyo: true, repeat: 5 }, '<')
+        .to(bird, { xPercent: 240, yPercent: -90, rotation: -10, scale: 0.7, opacity: 0, duration: 0.55, ease: 'power2.in' })
+        .fromTo(birdImg, { scaleY: 1 }, { scaleY: 0.86, scaleX: 1.04, duration: 0.09, ease: 'sine.inOut', yoyo: true, repeat: 5 }, '<')
         .set(intro, { opacity: 0 })
-        .set(band.querySelector('.ic-band-inner'), { autoAlpha: 1 }, '-=0.35')
-        .from(band.querySelector('.ic-band-brand .ic-logo'), { y: 30, opacity: 0, duration: 0.7 }, '<')
-        .from(band.querySelectorAll('.ic-band-label, .ic-band-text, .ic-band-links > *'), { y: 24, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.45')
+        .set(band.querySelector('.ic-band-inner'), { autoAlpha: 1 }, '-=0.4')
+        .from(band.querySelector('.ic-band-brand .ic-logo'), { y: 30, opacity: 0, duration: 0.55 }, '<')
+        .from(band.querySelectorAll('.ic-band-label, .ic-band-text, .ic-band-links > *'), { y: 24, opacity: 0, duration: 0.5, stagger: 0.06 }, '-=0.4')
         .from(band.querySelector('.ic-discount'), { x: 48, opacity: 0, duration: 0.7 }, '<0.05')
         .from(band.querySelectorAll('.ic-band-stats li'), { y: 32, opacity: 0, duration: 0.6, stagger: 0.12 }, '<0.15');
       band.querySelectorAll('.ic-band-stats b').forEach((el, i) => {
