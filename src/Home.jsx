@@ -16,6 +16,7 @@ import Golf from './sections/Golf.jsx';
 // Enseñanza moves to its own Academia page.
 // import Ensenanza from './sections/Ensenanza.jsx';
 import Omar from './sections/Omar.jsx';
+import { IconicHighlight } from './components/IconicAgency.jsx';
 import Empresas from './sections/Empresas.jsx';
 import Galeria from './sections/Galeria.jsx';
 import Instagram from './sections/Instagram.jsx';
@@ -62,6 +63,8 @@ export default function Home({ returnTo = null }) {
         {/* Enseñanza moves to its own Academia page. */}
         {/* <Ensenanza /> */}
         <Omar />
+        {/* Iconic Sports Agency: college placement partner of the Academia */}
+        <IconicHighlight />
         <Empresas />
         <Nosotros />
         <Transformacion />

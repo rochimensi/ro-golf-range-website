@@ -10,6 +10,7 @@ import AutoplayVideo from '../components/AutoplayVideo.jsx';
 import ScrollHighlight from '../components/ScrollHighlight.jsx';
 import ParticleShape from '../components/ParticleShape.jsx';
 import Footer from '../sections/Footer.jsx';
+import { IconicSection } from '../components/IconicAgency.jsx';
 import './academia.css';
 
 const WA_LINK = `${WHATSAPP}?text=${encodeURIComponent('Hola! Quiero conversar con Omar sobre la opción de Becas Universitarias por Golf')}`;
@@ -254,6 +255,7 @@ export default function Academia() {
         <nav className="ac-bar-nav" aria-label="Secciones">
           <a href="#ensena" onClick={jump('ensena')}>Enseñanza</a>
           <a href="#college" onClick={jump('college')}>College Placement</a>
+          <a href="#iconic" onClick={jump('iconic')}>Iconic Sports Agency</a>
         </nav>
         <a className="btn gold ac-bar-cta" href={WA_LINK} target="_blank" rel="noopener noreferrer"><WaIcon />Conversá con Omar</a>
       </header>
@@ -287,6 +289,7 @@ export default function Academia() {
               <ol className="ac-hero-index">
                 <li><a href="#ensena" onClick={jump('ensena')}><span>01</span>Programa de enseñanza</a></li>
                 <li><a href="#college" onClick={jump('college')}><span>02</span>College Placement</a></li>
+                <li><a href="#iconic" onClick={jump('iconic')}><span>03</span>Iconic Sports Agency</a></li>
               </ol>
             </div>
             <Media m={MEDIA.hero} className="ac-hero-media ac-leaf" />
@@ -398,6 +401,9 @@ export default function Academia() {
             </div>
           </div>
         </section>
+
+        {/* ============ ICONIC SPORTS AGENCY (partner) ============ */}
+        <IconicSection />
 
         {/* ============ QUÉ TE OFRECEMOS ============ */}
         {/* Desktop: the section pins and the four offers slide in sideways, one full screen each, while a ball
