@@ -154,29 +154,14 @@ function Experiences() {
   );
 }
 
-function BigCta({ title = '¿Querés jugar al golf en una universidad de EE.UU.?' }) {
-  return (
-    <div className="ic-cta" data-reveal>
-      <div className="ic-cta-copy">
-        <h3 className="ic-cta-title">{title}</h3>
-        <p>Escribile a Iconic Sports Agency por WhatsApp y contales que venís de la Academia Omar Peralta.</p>
-      </div>
-      <div className="ic-cta-actions">
-        <a className="btn academia ic-cta-btn" href={ICONIC_WA} target="_blank" rel="noopener noreferrer"><WaIcon />Hablar con Iconic por WhatsApp</a>
-        <a className="ic-site" href={ICONIC_URL} target="_blank" rel="noopener noreferrer">iconicsportsagency.org ↗</a>
-      </div>
-    </div>
-  );
-}
-
 /* ---------- Academia page: College Placement, powered by Iconic ----------
    The College Placement section (pages/Academia.jsx, on cream) shows <IconicBand /> (Iconic's red brand band:
-   logo, discount, stats, programs) after its copy, and ends with <IconicPlacement />: experiences + WhatsApp CTA. */
+   logo, discount, stats, programs) after its copy, and ends with <IconicPlacement />: the experiences carousel.
+   The WhatsApp CTA to Iconic lives in the page's closing CTA, next to Omar's (pages/Academia.jsx). */
 export function IconicPlacement() {
   return (
     <div className="ic-light">
       <Experiences />
-      <BigCta />
     </div>
   );
 }

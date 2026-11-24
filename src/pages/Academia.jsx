@@ -10,7 +10,7 @@ import AutoplayVideo from '../components/AutoplayVideo.jsx';
 import ScrollHighlight from '../components/ScrollHighlight.jsx';
 import ParticleShape from '../components/ParticleShape.jsx';
 import Footer from '../sections/Footer.jsx';
-import { IconicPlacement, IconicBand } from '../components/IconicAgency.jsx';
+import { IconicPlacement, IconicBand, ICONIC_WA, ICONIC_URL } from '../components/IconicAgency.jsx';
 import './academia.css';
 
 const WA_LINK = `${WHATSAPP}?text=${encodeURIComponent('Hola! Quiero conversar con Omar sobre la opción de Becas Universitarias por Golf')}`;
@@ -308,7 +308,7 @@ export default function Academia() {
               </p>
               <ol className="ac-hero-index">
                 <li><a href="#ensena" onClick={jump('ensena')}><span>01</span>Programa de enseñanza</a></li>
-                <li><a href="#college" onClick={jump('college')}><span>02</span>College Placement</a></li>
+                <li><a href="#college" onClick={jump('college')}><span>02</span>College Placement: Iconic Sports Agency</a></li>
               </ol>
             </div>
             <Media m={MEDIA.hero} className="ac-hero-media ac-leaf" />
@@ -368,60 +368,7 @@ export default function Academia() {
           </div>
         </section>
 
-        {/* ============ QUOTE ============ */}
-        <section className="ac-quote vs green">
-          <div className="ac-quote-bg" aria-hidden="true"><span>Invertir en uno mismo · Invertir en uno mismo · Invertir en uno mismo ·</span></div>
-          <div className="ac-wrap">
-            <ScrollHighlight as="blockquote" className="ac-quote-text"
-              text="Jugar al Golf es Invertir en uno mismo, en el desarrollo de valores y habilidades que serán la base para afrontar el futuro con fortaleza, respeto y sabiduría." />
-          </div>
-        </section>
-
-        {/* ============ COLLEGE PLACEMENT (powered by Iconic Sports Agency) ============ */}
-        <section id="college" className="ac-college vs cream">
-          <div className="ac-wrap">
-            <header className="ac-head" data-reveal>
-              <h2 className="ac-h2">Un programa de desarrollo de talento con destinos universitarios internacionales</h2>
-            </header>
-
-            {/* the journey, drawn as a golf shot */}
-            <div className="ac-fp" aria-hidden="true">
-              <svg viewBox="0 0 1000 260" preserveAspectRatio="xMidYMid meet">
-                <defs>
-                  <linearGradient id="acGold" x1="0" x2="1"><stop offset="0" stopColor="#c9aa60" /><stop offset=".5" stopColor="#f1e49b" /><stop offset="1" stopColor="#c9aa60" /></linearGradient>
-                </defs>
-                <path className="ac-fp-guide" d="M40 210 Q500 -110 960 210" />
-                <path className="ac-fp-path" d="M40 210 Q500 -110 960 210" />
-                <line className="ac-fp-ground" x1="0" y1="232" x2="1000" y2="232" />
-                {/* tee */}
-                <path className="ac-fp-tee" d="M33 218h14l-5 6v8h-4v-8z" />
-                {/* flag on the far green */}
-                <path className="ac-fp-flag" d="M960 232V150l34 12-34 12" />
-                <circle className="ac-fp-ball" cx="40" cy="210" r="9" />
-              </svg>
-              <span className="ac-fp-stop" data-at="0" style={{ left: '4%', top: '92%' }}><b>Escuela</b>Estudiantes de 8 a 18 años</span>
-              <span className="ac-fp-stop up" data-at="0.5" style={{ left: '50%', top: '19%' }}><b>Academia</b>Técnica, competencia y estudios</span>
-              <span className="ac-fp-stop" data-at="1" style={{ left: '96%', top: '92%' }}><b>Universidad</b>Beca en el exterior</span>
-            </div>
-
-            <div className="ac-college-split">
-              <div className="ac-college-copy" data-reveal>
-                <CollegeCopy />
-              </div>
-              <div className="ac-college-media ac-college-viz ac-viz-plain" data-reveal>
-                <ParticleShape tone="green" cycle={['globe', 'cap']} label="Un globo terráqueo que se transforma en un birrete de graduación" />
-              </div>
-            </div>
-
-            {/* Iconic's red brand band: logo, discount, stats, programs */}
-            <IconicBand />
-
-            {/* experiences carousel and the WhatsApp CTA */}
-            <IconicPlacement />
-          </div>
-        </section>
-
-        {/* ============ QUÉ TE OFRECEMOS ============ */}
+                {/* ============ QUÉ TE OFRECEMOS ============ */}
         {/* Desktop: the section pins and the four offers slide in sideways, one full screen each, while a ball
             rolls along the 4-stop rail at the bottom. Phones / reduced motion: the panels simply stack. */}
         <section className="ac-offers vs cream">
@@ -480,16 +427,74 @@ export default function Academia() {
           </div>
         </section>
 
-        {/* ============ CTA ============ */}
+        {/* ============ QUOTE ============ */}
+        <section className="ac-quote vs green">
+          <div className="ac-quote-bg" aria-hidden="true"><span>Invertir en uno mismo · Invertir en uno mismo · Invertir en uno mismo ·</span></div>
+          <div className="ac-wrap">
+            <ScrollHighlight as="blockquote" className="ac-quote-text"
+              text="Jugar al Golf es Invertir en uno mismo, en el desarrollo de valores y habilidades que serán la base para afrontar el futuro con fortaleza, respeto y sabiduría." />
+          </div>
+        </section>
+
+        {/* ============ COLLEGE PLACEMENT (powered by Iconic Sports Agency) ============ */}
+        <section id="college" className="ac-college vs cream">
+          <div className="ac-wrap">
+            <header className="ac-head" data-reveal>
+              <h2 className="ac-h2">Destinos universitarios internacionales</h2>
+            </header>
+
+            {/* the journey, drawn as a golf shot */}
+            <div className="ac-fp" aria-hidden="true">
+              <svg viewBox="0 0 1000 260" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <linearGradient id="acGold" x1="0" x2="1"><stop offset="0" stopColor="#c9aa60" /><stop offset=".5" stopColor="#f1e49b" /><stop offset="1" stopColor="#c9aa60" /></linearGradient>
+                </defs>
+                <path className="ac-fp-guide" d="M40 210 Q500 -110 960 210" />
+                <path className="ac-fp-path" d="M40 210 Q500 -110 960 210" />
+                <line className="ac-fp-ground" x1="0" y1="232" x2="1000" y2="232" />
+                {/* tee */}
+                <path className="ac-fp-tee" d="M33 218h14l-5 6v8h-4v-8z" />
+                {/* flag on the far green */}
+                <path className="ac-fp-flag" d="M960 232V150l34 12-34 12" />
+                <circle className="ac-fp-ball" cx="40" cy="210" r="9" />
+              </svg>
+              <span className="ac-fp-stop" data-at="0" style={{ left: '4%', top: '92%' }}><b>Escuela</b>Estudiantes de 8 a 18 años</span>
+              <span className="ac-fp-stop up" data-at="0.5" style={{ left: '50%', top: '19%' }}><b>Academia</b>Técnica, competencia y estudios</span>
+              <span className="ac-fp-stop" data-at="1" style={{ left: '96%', top: '92%' }}><b>Universidad</b>Beca en el exterior</span>
+            </div>
+
+            <div className="ac-college-split">
+              <div className="ac-college-copy" data-reveal>
+                <CollegeCopy />
+              </div>
+              <div className="ac-college-media ac-college-viz ac-viz-plain" data-reveal>
+                <ParticleShape tone="green" cycle={['globe', 'cap']} label="Un globo terráqueo que se transforma en un birrete de graduación" />
+              </div>
+            </div>
+
+            {/* Iconic's red brand band: logo, discount, stats, programs */}
+            <IconicBand />
+
+            {/* experiences carousel (the WhatsApp CTA to Iconic is in the closing CTA below) */}
+            <IconicPlacement />
+          </div>
+        </section>
+
+        {/* ============ CTA (Academia + Iconic Sports Agency) ============ */}
         <section className="ac-cta vs cream">
           <div className="ac-wrap ac-cta-grid">
             <Media m={MEDIA.cta} className="ac-cta-media ac-leaf" />
             <div className="ac-cta-copy" data-reveal>
               <p className="label">Becas universitarias por golf</p>
               <h2 className="ac-h2">Informate sobre tu carrera de Golf</h2>
-              <p className="body-l">Escribile por WhatsApp y empezá a planificar el camino.</p>
-              <div className="btns">
+              <p className="body-l ac-cta-q">¿Querés jugar al golf en una universidad de EE.UU.?</p>
+              <p className="body-l">Escribile a Omar por WhatsApp, o hablá directamente con <b>Iconic Sports Agency</b> y contales que venís de la Academia Omar Peralta.</p>
+              <div className="btns ac-cta-btns">
                 <a className="btn academia ac-cta-btn" href={WA_LINK} target="_blank" rel="noopener noreferrer"><WaIcon />Conversá con Omar</a>
+                <a className="btn academia ac-cta-btn" href={ICONIC_WA} target="_blank" rel="noopener noreferrer"><WaIcon />Hablar con Iconic</a>
+              </div>
+              <div className="ac-cta-links">
+                <a className="ac-link" href={ICONIC_URL} target="_blank" rel="noopener noreferrer">iconicsportsagency.org ↗</a>
                 <a className="ac-link" {...linkTo('home')}>← Volver al range</a>
               </div>
             </div>

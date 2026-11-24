@@ -311,3 +311,14 @@
 .ac .vs.cream .ac-verb:nth-child(3) > span { background:linear-gradient(135deg, #9a7a33 0%, var(--gold-deep) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
 .ac .vs.cream .ac-college-more p { color:#4b5e4d; }
 .ac .vs.cream .ac-college-more b { color:var(--brand-green); }
+
+/* closing CTA, merged with Iconic's: it follows College Placement (also cream), so less space above */
+.ac .ac-cta.vs { padding-top:clamp(32px, 5vw, 72px); }
+.ac-cta-q { font-weight:600; margin-top:var(--space-2); }
+.ac .vs.cream .ac-cta-copy .body-l b { color:#a2231d; }
+.ac .ac-cta-btns { margin-top:var(--space-6); gap:var(--space-3); }
+.ac-cta-links { display:flex; flex-wrap:wrap; gap:var(--space-6); margin-top:var(--space-6); }
+@media (max-width:640px) {
+  .ac .ac-cta-btns { flex-direction:column; align-items:stretch; }
+  .ac .ac-cta-btns .btn { justify-content:center; }
+}
