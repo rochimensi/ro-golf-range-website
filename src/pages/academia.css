@@ -306,8 +306,8 @@
 .ac-college.cream .ac-college-copy b { color:var(--brand-green); }
 .ac-college.cream .ac-college-copy .body-l + .body-l { margin-top:var(--space-4); }
 .ac-college.cream .ac-hl { color:var(--brand-green); }
-.ac-college.cream .ac-verb > span { color:var(--brand-green); }
-.ac-college.cream .ac-verb:nth-child(2) > span { color:transparent; -webkit-text-stroke:1.5px var(--brand-green); }
-.ac-college.cream .ac-verb:nth-child(3) > span { background:linear-gradient(135deg, #9a7a33 0%, var(--gold-deep) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.ac-college.cream .ac-college-more p { color:#4b5e4d; }
-.ac-college.cream .ac-college-more b { color:var(--brand-green); }
+.ac .vs.cream .ac-verb > span { color:var(--brand-green); }
+.ac .vs.cream .ac-verb:nth-child(2) > span { color:transparent; -webkit-text-stroke:1.5px var(--brand-green); }
+.ac .vs.cream .ac-verb:nth-child(3) > span { background:linear-gradient(135deg, #9a7a33 0%, var(--gold-deep) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.ac .vs.cream .ac-college-more p { color:#4b5e4d; }
+.ac .vs.cream .ac-college-more b { color:var(--brand-green); }

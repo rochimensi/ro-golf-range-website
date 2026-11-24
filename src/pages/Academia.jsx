@@ -361,6 +361,10 @@ export default function Academia() {
                 ))}
               </div>
             </div>
+
+            {/* Identificar · Fomentar · Potenciar, and what the academy develops */}
+            <CollegeVerbs />
+            <CollegeMore />
           </div>
         </section>
 
@@ -411,8 +415,6 @@ export default function Academia() {
 
             {/* Iconic's red brand band: logo, discount, stats, programs */}
             <IconicBand />
-            <CollegeVerbs />
-            <CollegeMore />
 
             {/* experiences carousel and the WhatsApp CTA */}
             <IconicPlacement />
