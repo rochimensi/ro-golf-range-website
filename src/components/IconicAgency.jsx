@@ -66,6 +66,21 @@ const Logo = ({ className = '' }) => (
   <img className={`ic-logo ${className}`} src={LOGO} alt="Iconic Sports Agency" width="318" height="104" loading="lazy" />
 );
 
+// Iconic's own brand frame: the white logo on their red (#A2231D). Meant for light (cream) backgrounds.
+export const IconicLogoFrame = ({ onMore }) => (
+  <div className="ic-logo-frame">
+    <a className="ic-logo-frame-box" href={ICONIC_URL} target="_blank" rel="noopener noreferrer" aria-label="Iconic Sports Agency (sitio web)">
+      <Logo />
+    </a>
+    <div className="ic-logo-frame-txt">
+      <span>Alianza College Placement</span>
+      {onMore
+        ? <a href="#iconic" onClick={onMore}>Conocé la alianza ↓</a>
+        : <a href={ICONIC_URL} target="_blank" rel="noopener noreferrer">iconicsportsagency.org ↗</a>}
+    </div>
+  </div>
+);
+
 const Discount = () => (
   <p className="ic-discount">
     <span className="ic-discount-tag">Beneficio</span>

@@ -293,3 +293,21 @@
 
 /* hero clip (IMG_0305): Omar stands high in the frame, so keep more of the top in the 4:5 crop */
 .ac-hero-media video { object-position:50% 15%; }
+
+/* College Placement on cream (lighter background, so Iconic's red logo frame reads well) */
+.ac-college.vs.cream { border-top:0; }
+.ac-college.cream .ac-fp-guide { stroke:rgba(16,44,26,.25); }
+.ac-college.cream .ac-fp-ground { stroke:rgba(16,44,26,.18); }
+.ac-college.cream .ac-fp-flag { stroke:var(--brand-green); }
+.ac-college.cream .ac-fp-ball { filter:drop-shadow(0 4px 8px rgba(16,44,26,.25)); }
+.ac-college.cream .ac-fp-stop { color:#4b5e4d; }
+.ac-college.cream .ac-fp-stop b { color:var(--brand-green); }
+.ac-college.cream .ac-fp-stop.on b { color:#9a7a33; }
+.ac-college.cream .ac-college-copy b { color:var(--brand-green); }
+.ac-college.cream .ac-college-copy .body-l + .body-l { margin-top:var(--space-4); }
+.ac-college.cream .ac-hl { color:var(--brand-green); }
+.ac-college.cream .ac-verb > span { color:var(--brand-green); }
+.ac-college.cream .ac-verb:nth-child(2) > span { color:transparent; -webkit-text-stroke:1.5px var(--brand-green); }
+.ac-college.cream .ac-verb:nth-child(3) > span { background:linear-gradient(135deg, #9a7a33 0%, var(--gold-deep) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.ac-college.cream .ac-college-more p { color:#4b5e4d; }
+.ac-college.cream .ac-college-more b { color:var(--brand-green); }

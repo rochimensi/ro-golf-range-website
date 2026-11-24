@@ -15,6 +15,17 @@
 .btn.academia.ic-cta-btn { justify-content:center; padding:18px 30px; font-size:15px; box-shadow:inset 0 0 0 1px var(--gold-deep); }
 .ic-cta-btn .ic-wa { width:20px; height:20px; }
 
+/* Iconic brand frame (white logo on their red), for cream backgrounds */
+.ic-logo-frame { display:flex; align-items:center; flex-wrap:wrap; gap:var(--space-4) var(--space-6); margin-top:var(--space-8); }
+.ic-logo-frame-box { display:grid; place-items:center; padding:22px 34px; background:#a2231d; border-radius:28px 0 28px 0;
+                     box-shadow:0 18px 36px -18px rgba(162,35,29,.65); transition:transform .35s, box-shadow .35s; }
+.ic-logo-frame-box:hover { transform:translateY(-3px); box-shadow:0 24px 40px -18px rgba(162,35,29,.75); }
+.ic-logo-frame-box .ic-logo { height:52px; }
+.ic-logo-frame-txt { display:flex; flex-direction:column; gap:4px; }
+.ic-logo-frame-txt span { font-family:var(--font-display); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#4b5e4d; }
+.ic-logo-frame-txt a { color:#a2231d; font-weight:700; text-decoration:none; border-bottom:1px solid transparent; transition:border-color .3s; }
+.ic-logo-frame-txt a:hover { border-color:currentColor; }
+
 /* ---------- Academia page section ---------- */
 .ac .ic-sec { background:#0a1f12; color:var(--brand-cream); }
 .ic-sec .label { color:var(--gold-light); }

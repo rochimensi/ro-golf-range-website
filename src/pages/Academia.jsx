@@ -10,7 +10,7 @@ import AutoplayVideo from '../components/AutoplayVideo.jsx';
 import ScrollHighlight from '../components/ScrollHighlight.jsx';
 import ParticleShape from '../components/ParticleShape.jsx';
 import Footer from '../sections/Footer.jsx';
-import { IconicSection } from '../components/IconicAgency.jsx';
+import { IconicSection, IconicLogoFrame } from '../components/IconicAgency.jsx';
 import './academia.css';
 
 const WA_LINK = `${WHATSAPP}?text=${encodeURIComponent('Hola! Quiero conversar con Omar sobre la opción de Becas Universitarias por Golf')}`;
@@ -355,7 +355,7 @@ export default function Academia() {
         </section>
 
         {/* ============ COLLEGE PLACEMENT ============ */}
-        <section id="college" className="ac-college vs green">
+        <section id="college" className="ac-college vs cream">
           <div className="ac-wrap">
             <header className="ac-head" data-reveal>
               <h2 className="ac-h2">Un programa de desarrollo de talento con destinos universitarios internacionales</h2>
@@ -384,9 +384,11 @@ export default function Academia() {
             <div className="ac-college-split">
               <div className="ac-college-copy" data-reveal>
                 <p className="body-l"><b>ACADEMIA OMAR PERALTA</b> abre sus puertas a los estudiantes de escuelas que sueñan con llevar su pasión por el golf al siguiente nivel: <span className="ac-hl">obtener una beca universitaria internacional</span>, combinando la excelencia académica con la deportiva.</p>
+                <p className="body-l">Y lo hacemos de la mano de <b>ICONIC SPORTS AGENCY</b>, especialistas en College Placement: acompañan a cada golfista en el reclutamiento, las entrevistas con coaches, la admisión y la beca en universidades de Estados Unidos.</p>
+                <IconicLogoFrame onMore={jump('iconic')} />
               </div>
-              <div className="ac-college-media ac-college-viz" data-reveal>
-                <ParticleShape cycle={['globe', 'cap']} label="Un globo terráqueo que se transforma en un birrete de graduación" />
+              <div className="ac-college-media ac-college-viz ac-viz-plain" data-reveal>
+                <ParticleShape tone="green" cycle={['globe', 'cap']} label="Un globo terráqueo que se transforma en un birrete de graduación" />
               </div>
             </div>
 
