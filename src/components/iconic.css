@@ -138,3 +138,45 @@
 .ic-light .ic-dots button.on { background:var(--gold-deep); }
 .ic-light .ic-more { color:#8a6d2b; }
 .ac .ic-light .ic-card-body blockquote { color:var(--brand-cream); }
+
+/* ---------- College layout "band": Iconic's red brand band ---------- */
+.ic-band { display:grid; grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr); gap:clamp(28px, 5vw, 72px); align-items:center;
+           margin-top:clamp(56px, 8vw, 104px); padding:clamp(28px, 5vw, 64px); background:#a2231d; color:#fff;
+           border-radius:clamp(40px, 6vw, 90px) 0 clamp(40px, 6vw, 90px) 0; box-shadow:0 30px 60px -30px rgba(162,35,29,.6); }
+.ic-band-brand { display:flex; flex-direction:column; align-items:flex-start; gap:var(--space-4); }
+.ic-band-brand .ic-logo { height:auto; width:min(280px, 100%); }
+.ic-band-label { font-family:var(--font-display); font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.85); }
+.ic-band-link { color:#fff; font-weight:700; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.4); }
+.ic-band-link:hover { border-color:#fff; }
+.ic-band-body { display:flex; flex-direction:column; align-items:flex-start; gap:var(--space-6); }
+.ac-college.cream .ic-band .ic-discount { margin-top:0 !important; color:#fff !important; border-color:rgba(255,255,255,.55); }
+.ac-college.cream .ic-band .ic-discount b { color:#fff; }
+.ic-band .ic-discount-tag { background:#fff; color:#a2231d; }
+.ic-band-stats { list-style:none; display:flex; flex-wrap:wrap; gap:var(--space-8) clamp(32px, 5vw, 64px); }
+.ic-band-stats li { display:flex; flex-direction:column; max-width:20ch; }
+.ic-band-stats b { font-family:var(--font-display); font-weight:400; font-size:clamp(48px, 5.4vw, 76px); line-height:1; color:#fff; }
+.ic-band-stats span { font-size:14px; color:rgba(255,255,255,.82); }
+.ac-college.cream .ic-band .ic-programs { margin-top:0; }
+.ac-college.cream .ic-band .ic-programs li { border-color:rgba(255,255,255,.45); color:#fff; }
+
+/* ---------- College layout "aside": sticky side column ---------- */
+.ac-college-aside { display:grid; grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr); gap:clamp(40px, 7vw, 110px); align-items:start; }
+.ac-ca-side { position:sticky; top:calc(var(--bar) + 4vh); display:flex; flex-direction:column; gap:var(--space-6); }
+.ac-ca-globe { aspect-ratio:1; width:min(100%, 380px); }
+.ac-ca-side .ic-logo-frame { margin-top:0; }
+.ic-mini-stats { list-style:none; display:flex; flex-direction:column; border-top:1px solid rgba(16,44,26,.16); }
+.ic-mini-stats li { display:flex; align-items:baseline; gap:var(--space-4); padding:var(--space-4) 0; border-bottom:1px solid rgba(16,44,26,.16); }
+.ic-mini-stats b { font-family:var(--font-display); font-weight:400; font-size:44px; line-height:1; min-width:2.6ch;
+                   background:linear-gradient(135deg, #9a7a33 0%, var(--gold-deep) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.ic-mini-stats span { font-size:15px; color:#4b5e4d; }
+.ac-college-aside .ac-verbs { justify-content:flex-start; flex-direction:column; margin:clamp(56px, 8vw, 96px) 0 var(--space-6); }
+.ac-college-aside .ac-verb { font-size:clamp(40px, 5.6vw, 88px); }
+.ac-college-aside .ac-college-more { margin:0; text-align:left; }
+
+@media (max-width:980px) {
+  .ic-band, .ac-college-aside { grid-template-columns:1fr; }
+  .ac-ca-side { position:static; }
+  .ac-ca-globe { width:min(100%, 320px); margin:0 auto; }
+}
+/* without the stats block, the experiences need their own space from the copy above */
+.ic-light > .ic-exp:first-child { margin-top:clamp(64px, 9vw, 120px); }

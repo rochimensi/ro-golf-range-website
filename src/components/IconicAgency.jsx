@@ -196,13 +196,46 @@ function BigCta({ title = '¿Querés jugar al golf en una universidad de EE.UU.?
 /* ---------- Academia page: College Placement, powered by Iconic ----------
    The College Placement section (pages/Academia.jsx, on cream) shows <IconicLogoFrame /> beside its copy and
    ends with <IconicPlacement />: stats, experiences carousel and the big WhatsApp CTA. */
-export function IconicPlacement() {
+export function IconicPlacement({ stats = true }) {
   return (
     <div className="ic-light">
-      <Stats />
+      {stats && <Stats />}
       <Experiences />
       <BigCta />
     </div>
+  );
+}
+
+// Layout "band": Iconic's red brand band (logo, discount, stats, programs), full width on the cream section.
+export function IconicBand() {
+  return (
+    <div className="ic-band" data-reveal>
+      <div className="ic-band-brand">
+        <a href={ICONIC_URL} target="_blank" rel="noopener noreferrer" aria-label="Iconic Sports Agency (sitio web)"><Logo /></a>
+        <span className="ic-band-label">College Placement powered by Iconic Sports Agency</span>
+        <a className="ic-band-link" href={ICONIC_URL} target="_blank" rel="noopener noreferrer">iconicsportsagency.org ↗</a>
+      </div>
+      <div className="ic-band-body">
+        <IconicDiscount />
+        <ul className="ic-band-stats">
+          {STATS.filter((st) => st.value != null).map((st) => (
+            <li key={st.label}><b>{st.value}{st.plus && '+'}</b><span>{st.label}</span></li>
+          ))}
+        </ul>
+        <IconicPrograms />
+      </div>
+    </div>
+  );
+}
+
+// Layout "aside": the stats as a compact vertical list for the sticky side column.
+export function IconicMiniStats() {
+  return (
+    <ul className="ic-mini-stats">
+      {STATS.filter((st) => st.value != null).map((st) => (
+        <li key={st.label}><b>{st.value}{st.plus && '+'}</b><span>{st.label}</span></li>
+      ))}
+    </ul>
   );
 }
 

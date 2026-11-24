@@ -10,7 +10,16 @@ import AutoplayVideo from '../components/AutoplayVideo.jsx';
 import ScrollHighlight from '../components/ScrollHighlight.jsx';
 import ParticleShape from '../components/ParticleShape.jsx';
 import Footer from '../sections/Footer.jsx';
-import { IconicLogoFrame, IconicDiscount, IconicPrograms, IconicPlacement } from '../components/IconicAgency.jsx';
+import { IconicLogoFrame, IconicDiscount, IconicPrograms, IconicPlacement, IconicBand, IconicMiniStats } from '../components/IconicAgency.jsx';
+
+// College Placement (powered by Iconic): three layouts to compare (pick one, then drop the others):
+//   ?college=stack (default) copy + globe side by side, then verbs, stats, experiences and CTA, stacked
+//   ?college=band  copy + globe, then Iconic's red brand band (logo, discount, stats, programs)
+//   ?college=aside sticky side column (globe, Iconic logo, stats) next to the copy and the verbs
+const COLLEGE_LAYOUT = (() => {
+  const v = typeof location !== 'undefined' && new URLSearchParams(location.search).get('college');
+  return ['band', 'aside'].includes(v) ? v : 'stack';
+})();
 import './academia.css';
 
 const WA_LINK = `${WHATSAPP}?text=${encodeURIComponent('Hola! Quiero conversar con Omar sobre la opción de Becas Universitarias por Golf')}`;
@@ -84,6 +93,27 @@ const WaIcon = () => (
     <path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" />
     <path d="M9 9.5c.3 2 2.3 4.4 5 5l1.2-1.2 2 1-.6 1.6c-3.6.4-8.4-3.6-8.4-8l1.6-.6 1 2z" />
   </svg>
+);
+
+// College Placement copy blocks, shared by the three layouts
+const CollegeCopy = () => (
+  <>
+    <p className="body-l"><b>ACADEMIA OMAR PERALTA</b> abre sus puertas a los estudiantes de escuelas que sueñan con llevar su pasión por el golf al siguiente nivel: <span className="ac-hl">obtener una beca universitaria internacional</span>, combinando la excelencia académica con la deportiva.</p>
+    <p className="body-l">Y lo hacemos de la mano de <b>ICONIC SPORTS AGENCY</b>, especialistas en College Placement: acompañan a cada golfista en el reclutamiento, las entrevistas con coaches, la admisión y la beca en universidades de Estados Unidos.</p>
+  </>
+);
+const CollegeVerbs = () => (
+  <div className="ac-verbs" aria-label="Identificar, fomentar y potenciar el talento joven">
+    {['Identificar', 'Fomentar', 'Potenciar'].map((v) => (
+      <span key={v} className="ac-verb" aria-hidden="true"><span>{v}</span></span>
+    ))}
+  </div>
+);
+const CollegeMore = () => (
+  <div className="ac-college-more" data-reveal>
+    <p>Nuestra academia es un espacio donde se desarrollan <b>la técnica, la estrategia, la preparación física y mental, y la planificación competitiva</b>.</p>
+    <p>Nos enfocamos en identificar, fomentar y potenciar el talento joven, bajo una mentalidad de alto rendimiento y con proyección internacional.</p>
+  </div>
 );
 
 export default function Academia() {
@@ -353,7 +383,7 @@ export default function Academia() {
         </section>
 
         {/* ============ COLLEGE PLACEMENT (powered by Iconic Sports Agency) ============ */}
-        <section id="college" className="ac-college vs cream">
+        <section id="college" className={`ac-college vs cream ac-college--${COLLEGE_LAYOUT}`}>
           <div className="ac-wrap">
             <header className="ac-head" data-reveal>
               <h2 className="ac-h2">Un programa de desarrollo de talento con destinos universitarios internacionales</h2>
@@ -379,31 +409,44 @@ export default function Academia() {
               <span className="ac-fp-stop" data-at="1" style={{ left: '96%', top: '92%' }}><b>Universidad</b>Beca en el exterior</span>
             </div>
 
-            <div className="ac-college-split">
-              <div className="ac-college-copy" data-reveal>
-                <p className="body-l"><b>ACADEMIA OMAR PERALTA</b> abre sus puertas a los estudiantes de escuelas que sueñan con llevar su pasión por el golf al siguiente nivel: <span className="ac-hl">obtener una beca universitaria internacional</span>, combinando la excelencia académica con la deportiva.</p>
-                <p className="body-l">Y lo hacemos de la mano de <b>ICONIC SPORTS AGENCY</b>, especialistas en College Placement: acompañan a cada golfista en el reclutamiento, las entrevistas con coaches, la admisión y la beca en universidades de Estados Unidos.</p>
-                <IconicLogoFrame />
-                <IconicDiscount />
-                <IconicPrograms />
+            {COLLEGE_LAYOUT === 'aside' ? (
+              <div className="ac-college-aside">
+                <aside className="ac-ca-side">
+                  <div className="ac-college-viz ac-viz-plain ac-ca-globe" data-reveal>
+                    <ParticleShape tone="green" cycle={['globe', 'cap']} label="Un globo terráqueo que se transforma en un birrete de graduación" />
+                  </div>
+                  <IconicLogoFrame />
+                  <IconicMiniStats />
+                </aside>
+                <div className="ac-ca-main">
+                  <div className="ac-college-copy" data-reveal>
+                    <CollegeCopy />
+                    <IconicDiscount />
+                    <IconicPrograms />
+                  </div>
+                  <CollegeVerbs />
+                  <CollegeMore />
+                </div>
               </div>
-              <div className="ac-college-media ac-college-viz ac-viz-plain" data-reveal>
-                <ParticleShape tone="green" cycle={['globe', 'cap']} label="Un globo terráqueo que se transforma en un birrete de graduación" />
-              </div>
-            </div>
+            ) : (
+              <>
+                <div className="ac-college-split">
+                  <div className="ac-college-copy" data-reveal>
+                    <CollegeCopy />
+                    {COLLEGE_LAYOUT === 'stack' && <><IconicLogoFrame /><IconicDiscount /><IconicPrograms /></>}
+                  </div>
+                  <div className="ac-college-media ac-college-viz ac-viz-plain" data-reveal>
+                    <ParticleShape tone="green" cycle={['globe', 'cap']} label="Un globo terráqueo que se transforma en un birrete de graduación" />
+                  </div>
+                </div>
+                {COLLEGE_LAYOUT === 'band' && <IconicBand />}
+                <CollegeVerbs />
+                <CollegeMore />
+              </>
+            )}
 
-            <div className="ac-verbs" aria-label="Identificar, fomentar y potenciar el talento joven">
-              {['Identificar', 'Fomentar', 'Potenciar'].map((v) => (
-                <span key={v} className="ac-verb" aria-hidden="true"><span>{v}</span></span>
-              ))}
-            </div>
-            <div className="ac-college-more" data-reveal>
-              <p>Nuestra academia es un espacio donde se desarrollan <b>la técnica, la estrategia, la preparación física y mental, y la planificación competitiva</b>.</p>
-              <p>Nos enfocamos en identificar, fomentar y potenciar el talento joven, bajo una mentalidad de alto rendimiento y con proyección internacional.</p>
-            </div>
-
-            {/* College Placement powered by Iconic Sports Agency: stats, experiences, WhatsApp CTA */}
-            <IconicPlacement />
+            {/* College Placement powered by Iconic Sports Agency: (stats,) experiences, WhatsApp CTA */}
+            <IconicPlacement stats={COLLEGE_LAYOUT === 'stack'} />
           </div>
         </section>
 
