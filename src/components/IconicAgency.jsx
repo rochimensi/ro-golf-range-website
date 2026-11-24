@@ -9,6 +9,7 @@ import './iconic.css';
 */
 
 export const ICONIC_URL = 'https://iconicsportsagency.org/';
+export const ICONIC_IG = 'https://www.instagram.com/iconic_sportsagency/';
 const WA_TEXT = 'Hola! Me comunico desde la Academia Omar Peralta para saber más sobre Iconic Sports Agency.';
 export const ICONIC_WA = `https://wa.me/543513155064?text=${encodeURIComponent(WA_TEXT)}`;
 
@@ -64,6 +65,12 @@ const WaIcon = () => (
 
 const Chevron = ({ dir }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d={dir === 'left' ? 'M14.5 6l-6 6 6 6' : 'M9.5 6l6 6-6 6'} /></svg>
+);
+
+export const IgIcon = () => (
+  <svg viewBox="0 0 24 24" className="ic-ig" aria-hidden="true">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".9" className="dot" />
+  </svg>
 );
 
 const Logo = ({ className = '' }) => (
@@ -174,7 +181,10 @@ export function IconicBand() {
         <a href={ICONIC_URL} target="_blank" rel="noopener noreferrer" aria-label="Iconic Sports Agency (sitio web)"><Logo /></a>
         <span className="ic-band-label">College Placement powered by Iconic Sports Agency</span>
         <p className="ic-band-text">Especialistas en College Placement: acompañan a cada golfista en el reclutamiento, las entrevistas con coaches, la admisión y la beca en universidades de Estados Unidos.</p>
-        <a className="ic-band-link" href={ICONIC_URL} target="_blank" rel="noopener noreferrer">iconicsportsagency.org ↗</a>
+        <div className="ic-band-links">
+          <a className="ic-band-link" href={ICONIC_URL} target="_blank" rel="noopener noreferrer">iconicsportsagency.org ↗</a>
+          <a className="ic-band-link ic-band-ig" href={ICONIC_IG} target="_blank" rel="noopener noreferrer" aria-label="Instagram de Iconic Sports Agency"><IgIcon />@iconic_sportsagency</a>
+        </div>
       </div>
       <div className="ic-band-body">
         <IconicDiscount />

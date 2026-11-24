@@ -322,3 +322,5 @@
   .ac .ac-cta-btns { flex-direction:column; align-items:stretch; }
   .ac .ac-cta-btns .btn { justify-content:center; }
 }
+.ac-link-ig { display:inline-flex; align-items:center; gap:6px; }
+.ac-link-ig .ic-ig { width:16px; height:16px; }

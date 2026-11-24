@@ -10,7 +10,7 @@ import AutoplayVideo from '../components/AutoplayVideo.jsx';
 import ScrollHighlight from '../components/ScrollHighlight.jsx';
 import ParticleShape from '../components/ParticleShape.jsx';
 import Footer from '../sections/Footer.jsx';
-import { IconicPlacement, IconicBand, ICONIC_WA, ICONIC_URL } from '../components/IconicAgency.jsx';
+import { IconicPlacement, IconicBand, ICONIC_WA, ICONIC_URL, ICONIC_IG, IgIcon } from '../components/IconicAgency.jsx';
 import './academia.css';
 
 const WA_LINK = `${WHATSAPP}?text=${encodeURIComponent('Hola! Quiero conversar con Omar sobre la opción de Becas Universitarias por Golf')}`;
@@ -497,6 +497,7 @@ export default function Academia() {
               </div>
               <div className="ac-cta-links">
                 <a className="ac-link" href={ICONIC_URL} target="_blank" rel="noopener noreferrer">iconicsportsagency.org ↗</a>
+                <a className="ac-link ac-link-ig" href={ICONIC_IG} target="_blank" rel="noopener noreferrer" aria-label="Instagram de Iconic Sports Agency"><IgIcon />@iconic_sportsagency</a>
                 <a className="ac-link" {...linkTo('home')}>← Volver al range</a>
               </div>
             </div>
