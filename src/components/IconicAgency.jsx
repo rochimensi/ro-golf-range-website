@@ -174,9 +174,10 @@ export function IconicPlacement() {
 }
 
 // Iconic's red brand band (logo, discount, stats, programs), full width on the cream College Placement section.
+// Its reveal (band opens, content in order, stats count up) is animated in pages/Academia.jsx.
 export function IconicBand() {
   return (
-    <div className="ic-band" data-reveal>
+    <div className="ic-band">
       <div className="ic-band-brand">
         <a href={ICONIC_URL} target="_blank" rel="noopener noreferrer" aria-label="Iconic Sports Agency (sitio web)"><Logo /></a>
         <span className="ic-band-label">College Placement powered by Iconic Sports Agency</span>

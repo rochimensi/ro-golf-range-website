@@ -179,6 +179,29 @@ export default function Academia() {
     // (created further down) adds scroll space; measuring them after it keeps their start/end in the right place.
     gsap.to(fly, { p: 1, ease: 'none', onUpdate: place, scrollTrigger: { trigger: q('.ac-fp')[0], start: 'top 80%', end: 'bottom 40%', scrub: 0.8, refreshPriority: -1 } });
 
+    // ---- Iconic's red band: opens from the left, then its content arrives in order and the stats count up ----
+    const band = q('.ic-band')[0];
+    if (band) {
+      const tlb = gsap.timeline({
+        defaults: { ease: 'power3.out' },
+        scrollTrigger: { trigger: band, start: 'top 78%', once: true, refreshPriority: -1 },
+      });
+      tlb.fromTo(band, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut', clearProps: 'clipPath' })
+        .from(band.querySelector('.ic-logo'), { y: 30, opacity: 0, duration: 0.7 }, '-=0.45')
+        .from(band.querySelectorAll('.ic-band-label, .ic-band-text, .ic-band-links > *'), { y: 24, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.45')
+        .from(band.querySelector('.ic-discount'), { x: 48, opacity: 0, duration: 0.7 }, '<0.05')
+        .from(band.querySelectorAll('.ic-band-stats li'), { y: 32, opacity: 0, duration: 0.6, stagger: 0.12 }, '<0.15');
+      band.querySelectorAll('.ic-band-stats b').forEach((el, i) => {
+        const txt = el.textContent;
+        const to = parseInt(txt, 10);
+        const plus = txt.trim().endsWith('+') ? '+' : '';
+        const v = { n: 0 };
+        el.textContent = `0${plus}`;
+        tlb.to(v, { n: to, duration: 1.4, ease: 'power2.out', onUpdate: () => { el.textContent = `${Math.round(v.n)}${plus}`; } }, `<${i ? 0.1 : 0}`);
+      });
+      tlb.from(band.querySelectorAll('.ic-programs li'), { scale: 0.6, opacity: 0, duration: 0.45, stagger: 0.06, ease: 'back.out(2)' }, '-=1');
+    }
+
     // Identificar · Fomentar · Potenciar: words rise one after another
     gsap.from(q('.ac-verbs .ac-verb > span'), { yPercent: 115, duration: 0.9, ease: 'power3.out', stagger: 0.18, scrollTrigger: { trigger: q('.ac-verbs')[0], start: 'top 80%', once: true } });
 
@@ -490,14 +513,11 @@ export default function Academia() {
               <p className="label">Becas universitarias por golf</p>
               <h2 className="ac-h2">Informate sobre tu carrera de Golf</h2>
               <p className="body-l ac-cta-q">¿Querés jugar al golf en una universidad de EE.UU.?</p>
-              <p className="body-l">Escribile a Omar por WhatsApp, o hablá directamente con <b>Iconic Sports Agency</b> y contales que venís de la Academia Omar Peralta.</p>
+              <p className="body-l">Escribinos. Nosotros te ayudamos a que lo consigas.</p>
               <div className="btns ac-cta-btns">
-                <a className="btn academia ac-cta-btn" href={WA_LINK} target="_blank" rel="noopener noreferrer"><WaIcon />Conversá con Omar</a>
-                <a className="btn academia ac-cta-btn" href={ICONIC_WA} target="_blank" rel="noopener noreferrer"><WaIcon />Hablar con Iconic</a>
+                <a className="btn academia ac-cta-btn" href={WA_LINK} target="_blank" rel="noopener noreferrer"><WaIcon />Ponete en contacto</a>
               </div>
               <div className="ac-cta-links">
-                <a className="ac-link" href={ICONIC_URL} target="_blank" rel="noopener noreferrer">iconicsportsagency.org ↗</a>
-                <a className="ac-link ac-link-ig" href={ICONIC_IG} target="_blank" rel="noopener noreferrer" aria-label="Instagram de Iconic Sports Agency"><IgIcon />@iconic_sportsagency</a>
                 <a className="ac-link" {...linkTo('home')}>← Volver al range</a>
               </div>
             </div>
