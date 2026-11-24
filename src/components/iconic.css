@@ -15,29 +15,9 @@
 .btn.academia.ic-cta-btn { justify-content:center; padding:18px 30px; font-size:15px; box-shadow:inset 0 0 0 1px var(--gold-deep); }
 .ic-cta-btn .ic-wa { width:20px; height:20px; }
 
-/* Iconic brand frame (white logo on their red), for cream backgrounds */
-.ic-logo-frame { display:flex; align-items:center; flex-wrap:wrap; gap:var(--space-4) var(--space-6); margin-top:var(--space-8); }
-.ic-logo-frame-box { display:grid; place-items:center; padding:22px 34px; background:#a2231d; border-radius:28px 0 28px 0;
-                     box-shadow:0 18px 36px -18px rgba(162,35,29,.65); transition:transform .35s, box-shadow .35s; }
-.ic-logo-frame-box:hover { transform:translateY(-3px); box-shadow:0 24px 40px -18px rgba(162,35,29,.75); }
-.ic-logo-frame-box .ic-logo { height:52px; }
-.ic-logo-frame-txt { display:flex; flex-direction:column; gap:4px; }
-.ic-logo-frame-txt span { font-family:var(--font-display); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#4b5e4d; }
-.ic-logo-frame-txt a { color:#a2231d; font-weight:700; text-decoration:none; border-bottom:1px solid transparent; transition:border-color .3s; }
-.ic-logo-frame-txt a:hover { border-color:currentColor; }
-
 /* ---------- Academia page: College Placement (cream) ---------- */
 .ic-programs { list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin-top:var(--space-4); }
 .ic-programs li { padding:6px 14px; border:1px solid var(--hairline); border-radius:var(--radius-full); font-size:13px; color:var(--ink-muted); }
-
-.ic-stats { list-style:none; display:grid; grid-template-columns:repeat(var(--n, 2), minmax(0, 1fr)); gap:1px; margin:clamp(48px, 7vw, 88px) 0;
-            background:var(--hairline); border:1px solid var(--hairline); border-radius:var(--radius-md); overflow:hidden; }
-.ic-stats li { position:relative; background:#0a1f12; padding:clamp(20px, 3vw, 36px); display:flex; flex-direction:column; gap:var(--space-2); }
-.ic-stat-n { font-family:var(--font-display); font-weight:400; font-size:clamp(48px, 6vw, 84px); line-height:1;
-             background:var(--gradient-gold); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.ic-stat-l { font-size:15px; color:var(--ink-muted); max-width:22ch; }
-.ic-stat-tag { position:absolute; top:16px; right:16px; font-family:var(--font-display); font-size:12px; letter-spacing:.14em; color:var(--gold-light);
-               border:1px solid var(--gold-deep); border-radius:var(--radius-full); padding:2px 10px; }
 
 /* experiences carousel */
 .ic-exp-head { display:flex; align-items:end; justify-content:space-between; gap:var(--space-6); margin-bottom:var(--space-6); }
@@ -105,7 +85,6 @@
 
 @media (max-width:980px) {
   .ic-cta, .ic-hl { grid-template-columns:1fr; }
-  .ic-stats { grid-template-columns:repeat(2, minmax(0, 1fr)); }
   .ic-cta-actions { align-items:stretch; }
   .ic-hl-ph { min-height:0; aspect-ratio:4/3; }
 }
@@ -118,7 +97,7 @@
   .ic-hl-stats { gap:var(--space-6); }
 }
 @media (prefers-reduced-motion:reduce) {
-  .ic-card-ph img, .ic-logo-frame-box { transition:none; }
+  .ic-card-ph img { transition:none; }
   .ic-track { scroll-behavior:auto; }
 }
 
@@ -126,11 +105,6 @@
 .ac-college.cream .ic-discount { color:var(--brand-green) !important; }
 .ac-college.cream .ic-discount b { color:#9a7a33; }
 .ac-college.cream .ic-programs li { border-color:rgba(16,44,26,.22); color:#4b5e4d; }
-.ic-light .ic-stats { background:rgba(16,44,26,.16); border-color:rgba(16,44,26,.16); }
-.ic-light .ic-stats li { background:var(--brand-cream); }
-.ic-light .ic-stat-n { background:linear-gradient(135deg, #9a7a33 0%, var(--gold-deep) 100%); -webkit-background-clip:text; background-clip:text; }
-.ac .ic-light .ic-stat-l { color:#4b5e4d; }
-.ic-light .ic-stat-tag { color:#9a7a33; }
 .ic-light .ic-exp-head .label { color:#4b5e4d; }
 .ic-light .ic-h3 { color:var(--brand-green); }
 .ic-light .ic-arrows button { color:var(--brand-green); }
@@ -139,7 +113,7 @@
 .ic-light .ic-more { color:#8a6d2b; }
 .ac .ic-light .ic-card-body blockquote { color:var(--brand-cream); }
 
-/* ---------- College layout "band": Iconic's red brand band ---------- */
+/* ---------- Iconic's red brand band (College Placement) ---------- */
 .ic-band { display:grid; grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr); gap:clamp(28px, 5vw, 72px); align-items:center;
            margin-top:clamp(56px, 8vw, 104px); padding:clamp(28px, 5vw, 64px); background:#a2231d; color:#fff;
            border-radius:clamp(40px, 6vw, 90px) 0 clamp(40px, 6vw, 90px) 0; box-shadow:0 30px 60px -30px rgba(162,35,29,.6); }
@@ -159,24 +133,8 @@
 .ac-college.cream .ic-band .ic-programs { margin-top:0; }
 .ac-college.cream .ic-band .ic-programs li { border-color:rgba(255,255,255,.45); color:#fff; }
 
-/* ---------- College layout "aside": sticky side column ---------- */
-.ac-college-aside { display:grid; grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr); gap:clamp(40px, 7vw, 110px); align-items:start; }
-.ac-ca-side { position:sticky; top:calc(var(--bar) + 4vh); display:flex; flex-direction:column; gap:var(--space-6); }
-.ac-ca-globe { aspect-ratio:1; width:min(100%, 380px); }
-.ac-ca-side .ic-logo-frame { margin-top:0; }
-.ic-mini-stats { list-style:none; display:flex; flex-direction:column; border-top:1px solid rgba(16,44,26,.16); }
-.ic-mini-stats li { display:flex; align-items:baseline; gap:var(--space-4); padding:var(--space-4) 0; border-bottom:1px solid rgba(16,44,26,.16); }
-.ic-mini-stats b { font-family:var(--font-display); font-weight:400; font-size:44px; line-height:1; min-width:2.6ch;
-                   background:linear-gradient(135deg, #9a7a33 0%, var(--gold-deep) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.ic-mini-stats span { font-size:15px; color:#4b5e4d; }
-.ac-college-aside .ac-verbs { justify-content:flex-start; flex-direction:column; margin:clamp(56px, 8vw, 96px) 0 var(--space-6); }
-.ac-college-aside .ac-verb { font-size:clamp(40px, 5.6vw, 88px); }
-.ac-college-aside .ac-college-more { margin:0; text-align:left; }
-
 @media (max-width:980px) {
-  .ic-band, .ac-college-aside { grid-template-columns:1fr; }
-  .ac-ca-side { position:static; }
-  .ac-ca-globe { width:min(100%, 320px); margin:0 auto; }
+  .ic-band { grid-template-columns:1fr; }
 }
-/* without the stats block, the experiences need their own space from the copy above */
+/* the experiences need their own space from the copy above */
 .ic-light > .ic-exp:first-child { margin-top:clamp(64px, 9vw, 120px); }

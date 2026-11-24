@@ -66,25 +66,6 @@ const Logo = ({ className = '' }) => (
   <img className={`ic-logo ${className}`} src={LOGO} alt="Iconic Sports Agency" width="318" height="104" loading="lazy" />
 );
 
-// Iconic's own brand frame: the white logo on their red (#A2231D). Meant for light (cream) backgrounds.
-export const IconicLogoFrame = () => (
-  <div className="ic-logo-frame">
-    <a className="ic-logo-frame-box" href={ICONIC_URL} target="_blank" rel="noopener noreferrer" aria-label="Iconic Sports Agency (sitio web)">
-      <Logo />
-    </a>
-    <div className="ic-logo-frame-txt">
-      <span>College Placement powered by</span>
-      <a href={ICONIC_URL} target="_blank" rel="noopener noreferrer">iconicsportsagency.org ↗</a>
-    </div>
-  </div>
-);
-
-export const IconicPrograms = () => (
-  <ul className="ic-programs" aria-label="Programas de Iconic Sports Agency">
-    {PROGRAMS.map((p) => <li key={p}>{p}</li>)}
-  </ul>
-);
-
 export const IconicDiscount = () => (
   <p className="ic-discount">
     <span className="ic-discount-tag">Beneficio</span>
@@ -92,20 +73,11 @@ export const IconicDiscount = () => (
   </p>
 );
 
-function Stats() {
-  const shown = STATS.filter((s) => s.value != null);
-  return (
-    <ul className="ic-stats" style={{ '--n': shown.length }}>
-      {shown.map((s) => (
-        <li key={s.label} data-reveal>
-          {s.tag && <span className="ic-stat-tag">{s.tag}</span>}
-          <b className="ic-stat-n">{s.value}{s.plus && '+'}</b>
-          <span className="ic-stat-l">{s.label}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
+export const IconicPrograms = () => (
+  <ul className="ic-programs" aria-label="Programas de Iconic Sports Agency">
+    {PROGRAMS.map((p) => <li key={p}>{p}</li>)}
+  </ul>
+);
 
 function ExpCard({ e, i }) {
   return (
@@ -194,19 +166,18 @@ function BigCta({ title = '¿Querés jugar al golf en una universidad de EE.UU.?
 }
 
 /* ---------- Academia page: College Placement, powered by Iconic ----------
-   The College Placement section (pages/Academia.jsx, on cream) shows <IconicLogoFrame /> beside its copy and
-   ends with <IconicPlacement />: stats, experiences carousel and the big WhatsApp CTA. */
-export function IconicPlacement({ stats = true }) {
+   The College Placement section (pages/Academia.jsx, on cream) shows <IconicBand /> (Iconic's red brand band:
+   logo, discount, stats, programs) after its copy, and ends with <IconicPlacement />: experiences + WhatsApp CTA. */
+export function IconicPlacement() {
   return (
     <div className="ic-light">
-      {stats && <Stats />}
       <Experiences />
       <BigCta />
     </div>
   );
 }
 
-// Layout "band": Iconic's red brand band (logo, discount, stats, programs), full width on the cream section.
+// Iconic's red brand band (logo, discount, stats, programs), full width on the cream College Placement section.
 export function IconicBand() {
   return (
     <div className="ic-band" data-reveal>
@@ -225,17 +196,6 @@ export function IconicBand() {
         <IconicPrograms />
       </div>
     </div>
-  );
-}
-
-// Layout "aside": the stats as a compact vertical list for the sticky side column.
-export function IconicMiniStats() {
-  return (
-    <ul className="ic-mini-stats">
-      {STATS.filter((st) => st.value != null).map((st) => (
-        <li key={st.label}><b>{st.value}{st.plus && '+'}</b><span>{st.label}</span></li>
-      ))}
-    </ul>
   );
 }
 
