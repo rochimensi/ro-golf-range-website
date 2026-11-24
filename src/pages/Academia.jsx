@@ -90,7 +90,7 @@ const WaIcon = () => (
 const CollegeCopy = () => (
   <>
     <p className="body-l"><b>ACADEMIA OMAR PERALTA</b> abre sus puertas a los estudiantes de escuelas que sueñan con llevar su pasión por el golf al siguiente nivel: <span className="ac-hl">obtener una beca universitaria internacional</span>, combinando la excelencia académica con la deportiva.</p>
-    <p className="body-l">Y lo hacemos de la mano de <b>ICONIC SPORTS AGENCY</b>, especialistas en College Placement: acompañan a cada golfista en el reclutamiento, las entrevistas con coaches, la admisión y la beca en universidades de Estados Unidos.</p>
+    <p className="body-l">Y lo hacemos de la mano de <b>ICONIC SPORTS AGENCY</b>.</p>
   </>
 );
 const CollegeVerbs = () => (

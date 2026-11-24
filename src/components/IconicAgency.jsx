@@ -173,6 +173,7 @@ export function IconicBand() {
       <div className="ic-band-brand">
         <a href={ICONIC_URL} target="_blank" rel="noopener noreferrer" aria-label="Iconic Sports Agency (sitio web)"><Logo /></a>
         <span className="ic-band-label">College Placement powered by Iconic Sports Agency</span>
+        <p className="ic-band-text">Especialistas en College Placement: acompañan a cada golfista en el reclutamiento, las entrevistas con coaches, la admisión y la beca en universidades de Estados Unidos.</p>
         <a className="ic-band-link" href={ICONIC_URL} target="_blank" rel="noopener noreferrer">iconicsportsagency.org ↗</a>
       </div>
       <div className="ic-band-body">
