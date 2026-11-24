@@ -10,12 +10,10 @@
 .ic-discount-tag { padding:4px 10px; border-radius:var(--radius-full); background:var(--gradient-gold); color:var(--brand-green);
                    font-family:var(--font-display); font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
 
-/* the big WhatsApp button */
-.ic-cta-btn { display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:20px 32px; border-radius:var(--radius-md);
-              background:#25d366; color:#06210f; text-decoration:none; font-family:var(--font-display); font-size:16px; letter-spacing:.12em; text-transform:uppercase;
-              box-shadow:0 14px 34px -12px rgba(37,211,102,.55); transition:transform .3s, box-shadow .3s, background .3s; }
-.ic-cta-btn:hover { transform:translateY(-3px); background:#2ee070; box-shadow:0 20px 40px -12px rgba(37,211,102,.7); }
-.ic-cta-btn:focus-visible { outline:2px solid var(--focus-ring); outline-offset:3px; }
+/* the big WhatsApp button: the site's .btn.academia (green, gold sweep on hover), larger, with the gold
+   outline it has on green sections (these blocks are dark green but not .vs.green) */
+.btn.academia.ic-cta-btn { justify-content:center; padding:18px 30px; font-size:15px; box-shadow:inset 0 0 0 1px var(--gold-deep); }
+.ic-cta-btn .ic-wa { width:20px; height:20px; }
 
 /* ---------- Academia page section ---------- */
 .ac .ic-sec { background:#0a1f12; color:var(--brand-cream); }
@@ -117,12 +115,12 @@
 @media (max-width:640px) {
   .ic-card, .ic-card.featured { flex-basis:82%; }
   .ic-arrows { display:none; }
-  .ic-cta-btn { width:100%; padding:18px 20px; font-size:14px; }
+  .btn.academia.ic-cta-btn { width:100%; padding:16px 20px; font-size:14px; white-space:normal; text-align:center; }
   .ic-hl-actions { flex-direction:column; align-items:stretch; }
   .ic-hl-actions .ic-link { text-align:center; }
   .ic-hl-stats { gap:var(--space-6); }
 }
 @media (prefers-reduced-motion:reduce) {
-  .ic-cta-btn, .ic-card-ph img, .ic-logo-card { transition:none; }
+  .ic-card-ph img, .ic-logo-card { transition:none; }
   .ic-track { scroll-behavior:auto; }
 }

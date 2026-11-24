@@ -167,7 +167,7 @@ function BigCta({ title = '¿Querés jugar al golf en una universidad de EE.UU.?
         <p>Escribile a Iconic Sports Agency por WhatsApp y contales que venís de la Academia Omar Peralta.</p>
       </div>
       <div className="ic-cta-actions">
-        <a className="ic-cta-btn" href={ICONIC_WA} target="_blank" rel="noopener noreferrer"><WaIcon />Hablar con Iconic por WhatsApp</a>
+        <a className="btn academia ic-cta-btn" href={ICONIC_WA} target="_blank" rel="noopener noreferrer"><WaIcon />Hablar con Iconic por WhatsApp</a>
         <a className="ic-site" href={ICONIC_URL} target="_blank" rel="noopener noreferrer">iconicsportsagency.org ↗</a>
       </div>
     </div>
@@ -230,7 +230,7 @@ export function IconicHighlight() {
               ))}
             </ul>
             <div className="ic-hl-actions">
-              <a className="ic-cta-btn" href={ICONIC_WA} target="_blank" rel="noopener noreferrer"><WaIcon />Consultar por WhatsApp</a>
+              <a className="btn academia ic-cta-btn" href={ICONIC_WA} target="_blank" rel="noopener noreferrer"><WaIcon />Consultar por WhatsApp</a>
               <a className="ic-link" {...linkTo('academia')}>Conocé el programa en la Academia →</a>
             </div>
           </div>
