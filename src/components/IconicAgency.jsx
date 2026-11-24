@@ -87,7 +87,7 @@ function ExpCard({ e, i }) {
         {e.academia && <span className="ic-card-badge">Alumno de la Academia Omar Peralta</span>}
       </figure>
       <div className="ic-card-body">
-        <blockquote>“{e.quote}”</blockquote>
+        <blockquote>{e.quote}</blockquote>
         <p className="ic-card-name">{e.name}</p>
         <p className="ic-card-uni">{e.uni}{e.sport && <span> · {e.sport}</span>}</p>
       </div>
