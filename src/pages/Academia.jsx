@@ -159,7 +159,7 @@ export default function Academia() {
     gsap.fromTo(q('.ac-progress i'), { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: q('.ac-chapters')[0], start: 'top 55%', end: 'bottom 55%', scrub: true } });
 
     // ---- Quote: giant outline phrase drifts behind it ----
-    gsap.fromTo(q('.ac-quote-bg span'), { xPercent: 0 }, { xPercent: -35, ease: 'none', scrollTrigger: { trigger: q('.ac-quote')[0], start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo(q('.ac-quote-bg span'), { xPercent: 0 }, { xPercent: -35, ease: 'none', scrollTrigger: { trigger: q('.ac-quote')[0], start: 'top bottom', end: 'bottom top', scrub: true, refreshPriority: -1 } });
 
     // ---- College: the ball flies from school to university as you scroll ----
     const path = q('.ac-fp-path')[0];
@@ -175,7 +175,9 @@ export default function Academia() {
       stops.forEach((s) => s.classList.toggle('on', fly.p >= Number(s.dataset.at) - 0.001));
     };
     place();
-    gsap.to(fly, { p: 1, ease: 'none', onUpdate: place, scrollTrigger: { trigger: q('.ac-fp')[0], start: 'top 80%', end: 'bottom 40%', scrub: 0.8 } });
+    // refreshPriority -1 (here and on the quote): these sections sit below the pinned "Qué te ofrecemos", whose pin
+    // (created further down) adds scroll space; measuring them after it keeps their start/end in the right place.
+    gsap.to(fly, { p: 1, ease: 'none', onUpdate: place, scrollTrigger: { trigger: q('.ac-fp')[0], start: 'top 80%', end: 'bottom 40%', scrub: 0.8, refreshPriority: -1 } });
 
     // Identificar · Fomentar · Potenciar: words rise one after another
     gsap.from(q('.ac-verbs .ac-verb > span'), { yPercent: 115, duration: 0.9, ease: 'power3.out', stagger: 0.18, scrollTrigger: { trigger: q('.ac-verbs')[0], start: 'top 80%', once: true } });
