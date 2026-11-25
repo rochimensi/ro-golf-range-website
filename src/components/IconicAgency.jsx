@@ -21,17 +21,6 @@ const img = (remotePath) => (LOCAL_ASSETS ? `/img/iconic/${remotePath.split('/')
 
 const LOGO = img('2026/05/logo-e1779235038402.png'); // white logo: always on a dark background
 
-/*
-  STATS — "upcoming" numbers (2027 / 2028) are not published on Iconic's site yet.
-  Fill in `value` when the agency confirms them; a stat with value null is not shown.
-*/
-const STATS = [
-  { value: 27, plus: true, label: 'Deportistas reclutados por universidades de EE.UU.' },
-  { value: 18, plus: true, label: 'Universidades de destino' },
-  { value: null, plus: false, label: 'Estudiantes viajan en 2027', tag: '2027' },
-  { value: null, plus: false, label: 'Estudiantes en proceso para 2028', tag: '2028' },
-];
-
 const PROGRAMS = ['College Placement', 'Iconic Edge', 'Showcase Camps', 'Viajes Deportivos'];
 
 // Experiences (iconicsportsagency.org/experiencias). Santino, Omar Peralta's player, always first.
@@ -167,7 +156,7 @@ function Experiences() {
 
 /* ---------- Academia page: College Placement, powered by Iconic ----------
    The College Placement section (pages/Academia.jsx, on cream) shows <IconicBand /> (Iconic's red brand band:
-   logo, discount, stats, programs) after its copy, and ends with <IconicPlacement />: the experiences carousel.
+   logo, description, programs, discount) after its copy, and ends with <IconicPlacement />: the experiences carousel.
    The WhatsApp CTA to Iconic lives in the page's closing CTA, next to Omar's (pages/Academia.jsx). */
 export function IconicPlacement() {
   return (
@@ -177,8 +166,8 @@ export function IconicPlacement() {
   );
 }
 
-// Iconic's red brand band (logo, discount, stats, programs), full width on the cream College Placement section.
-// Its reveal (band opens, content in order, stats count up) is animated in pages/Academia.jsx.
+// Iconic's red brand band (logo and links | description, programs and discount), full width on the cream College Placement section.
+// Its reveal (band opens, the bird flies through, content in order) is animated in pages/Academia.jsx.
 export function IconicBand() {
   return (
     <div className="ic-band">
@@ -190,20 +179,15 @@ export function IconicBand() {
       <div className="ic-band-brand">
         <a href={ICONIC_URL} target="_blank" rel="noopener noreferrer" aria-label="Iconic Sports Agency (sitio web)"><Logo /></a>
         <span className="ic-band-label">College Placement powered by Iconic Sports Agency</span>
-        <p className="ic-band-text">Especialistas en College Placement: acompañan a cada golfista en el reclutamiento, las entrevistas con coaches, la admisión y la beca en universidades de Estados Unidos.</p>
         <div className="ic-band-links">
           <a className="ic-band-link" href={ICONIC_URL} target="_blank" rel="noopener noreferrer">iconicsportsagency.org ↗</a>
           <a className="ic-band-link ic-band-ig" href={ICONIC_IG} target="_blank" rel="noopener noreferrer" aria-label="Instagram de Iconic Sports Agency"><IgIcon />@iconic_sportsagency</a>
         </div>
       </div>
       <div className="ic-band-body">
-        <IconicDiscount />
-        <ul className="ic-band-stats">
-          {STATS.filter((st) => st.value != null).map((st) => (
-            <li key={st.label}><b>{st.value}{st.plus && '+'}</b><span>{st.label}</span></li>
-          ))}
-        </ul>
+        <p className="ic-band-text">Especialistas en College Placement: acompañan a cada golfista en el reclutamiento, las entrevistas con coaches, la admisión y la beca en universidades de Estados Unidos.</p>
         <IconicPrograms />
+        <IconicDiscount />
       </div>
       </div>
     </div>
@@ -228,11 +212,6 @@ export function IconicHighlight() {
               en todo el proceso de College Placement: reclutamiento, entrevistas con coaches, admisión y beca universitaria.
             </p>
             <IconicDiscount />
-            <ul className="ic-hl-stats">
-              {STATS.filter((s) => s.value != null).slice(0, 4).map((s) => (
-                <li key={s.label}><b>{s.value}{s.plus && '+'}</b><span>{s.label}</span></li>
-              ))}
-            </ul>
             <div className="ic-hl-actions">
               <a className="btn academia ic-cta-btn" href={ICONIC_WA} target="_blank" rel="noopener noreferrer"><WaIcon />Consultar por WhatsApp</a>
               <a className="ic-link" {...linkTo('academia')}>Conocé el programa en la Academia →</a>

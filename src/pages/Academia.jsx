@@ -180,7 +180,7 @@ export default function Academia() {
     gsap.to(fly, { p: 1, ease: 'none', onUpdate: place, scrollTrigger: { trigger: q('.ac-fp')[0], start: 'top 80%', end: 'bottom 40%', scrub: 0.8, refreshPriority: -1 } });
 
     // ---- Iconic's red band (full width): opens from the centre, Iconic's bird flies in to the middle, hovers and
-    // flies off, then the content arrives in order and the stats count up ----
+    // flies off, then the content arrives in order ----
     const band = q('.ic-band')[0];
     if (band) {
       const intro = band.querySelector('.ic-band-intro');
@@ -207,18 +207,11 @@ export default function Academia() {
         .set(intro, { opacity: 0 })
         .set(band.querySelector('.ic-band-inner'), { autoAlpha: 1 }, '-=0.4')
         .from(band.querySelector('.ic-band-brand .ic-logo'), { y: 30, opacity: 0, duration: 0.55 }, '<')
-        .from(band.querySelectorAll('.ic-band-label, .ic-band-text, .ic-band-links > *'), { y: 24, opacity: 0, duration: 0.5, stagger: 0.06 }, '-=0.4')
-        .from(band.querySelector('.ic-discount'), { x: 48, opacity: 0, duration: 0.7 }, '<0.05')
-        .from(band.querySelectorAll('.ic-band-stats li'), { y: 32, opacity: 0, duration: 0.6, stagger: 0.12 }, '<0.15');
-      band.querySelectorAll('.ic-band-stats b').forEach((el, i) => {
-        const txt = el.textContent;
-        const to = parseInt(txt, 10);
-        const plus = txt.trim().endsWith('+') ? '+' : '';
-        const v = { n: 0 };
-        el.textContent = `0${plus}`;
-        tlb.to(v, { n: to, duration: 1.4, ease: 'power2.out', onUpdate: () => { el.textContent = `${Math.round(v.n)}${plus}`; } }, `<${i ? 0.1 : 0}`);
-      });
-      tlb.from(band.querySelectorAll('.ic-programs li'), { scale: 0.6, opacity: 0, duration: 0.45, stagger: 0.06, ease: 'back.out(2)' }, '-=1');
+        .from(band.querySelectorAll('.ic-band-label, .ic-band-links > *'), { y: 24, opacity: 0, duration: 0.5, stagger: 0.06 }, '-=0.4')
+        // the statement: a soft lift and fade
+        .from(band.querySelector('.ic-band-text'), { y: 36, opacity: 0, duration: 0.8 }, '<0.05')
+        .from(band.querySelectorAll('.ic-programs li'), { scale: 0.6, opacity: 0, duration: 0.45, stagger: 0.06, ease: 'back.out(2)' }, '-=0.45')
+        .from(band.querySelector('.ic-discount'), { y: 24, opacity: 0, duration: 0.6 }, '-=0.25');
     }
 
     // Identificar · Fomentar · Potenciar: words rise one after another
@@ -516,7 +509,7 @@ export default function Academia() {
               </div>
             </div>
 
-            {/* Iconic's red brand band: logo, discount, stats, programs */}
+            {/* Iconic's red brand band: logo, description, programs, discount */}
             <IconicBand />
 
             {/* experiences carousel (the WhatsApp CTA to Iconic is in the closing CTA below) */}

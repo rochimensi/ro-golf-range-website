@@ -57,10 +57,6 @@
 .ic-hl-label { font-family:var(--font-display); font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-light); }
 .ic-hl-title { font-family:var(--font-display); font-weight:400; text-transform:uppercase; letter-spacing:.03em; font-size:clamp(30px, 3.6vw, 52px); line-height:1.02; }
 .ic-hl .ic-discount { margin-top:0 !important; }
-.ic-hl-stats { list-style:none; display:flex; flex-wrap:wrap; gap:var(--space-8); }
-.ic-hl-stats li { display:flex; flex-direction:column; max-width:18ch; }
-.ic-hl-stats b { font-family:var(--font-display); font-weight:400; font-size:40px; line-height:1; background:var(--gradient-gold); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.ic-hl-stats span { font-size:13px; color:var(--ink-muted); }
 .ic-hl-actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-6); margin-top:var(--space-2); }
 .ic-hl-ph { position:relative; margin:0; min-height:320px; overflow:hidden; border-radius:var(--radius-md) 0 clamp(36px, 5vw, 80px) 0; background:var(--surface-alt); }
 .ic-hl-ph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
@@ -78,7 +74,6 @@
   .btn.academia.ic-cta-btn { width:100%; padding:16px 20px; font-size:14px; white-space:normal; text-align:center; }
   .ic-hl-actions { flex-direction:column; align-items:stretch; }
   .ic-hl-actions .ic-link { text-align:center; }
-  .ic-hl-stats { gap:var(--space-6); }
 }
 @media (prefers-reduced-motion:reduce) {
   .ic-card-ph img { transition:none; }
@@ -108,7 +103,8 @@
 .ic-band-brand { display:flex; flex-direction:column; align-items:flex-start; gap:var(--space-4); }
 .ic-band-brand .ic-logo { height:auto; width:min(280px, 100%); }
 .ic-band-label { font-family:var(--font-display); font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.85); }
-.ac .vs .ic-band p.ic-band-text { margin:0; font-size:16px; line-height:1.55; color:#fff; max-width:38ch; }
+/* the description is the band's main statement, large, in the right column */
+.ac .vs .ic-band p.ic-band-text { margin:0; font-size:clamp(22px, 2.2vw, 30px); line-height:1.4; font-weight:500; color:#fff; max-width:34ch; letter-spacing:-.005em; }
 .ic-band-links { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-3) var(--space-6); }
 .ic-ig { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; flex:0 0 auto; }
 .ic-ig .dot { fill:currentColor; stroke:none; }
@@ -119,10 +115,6 @@
 .ac-college.cream .ic-band .ic-discount { margin-top:0 !important; color:#fff !important; border-color:rgba(255,255,255,.55); }
 .ac-college.cream .ic-band .ic-discount b { color:#fff; }
 .ic-band .ic-discount-tag { background:#fff; color:#a2231d; }
-.ic-band-stats { list-style:none; display:flex; flex-wrap:wrap; gap:var(--space-8) clamp(32px, 5vw, 64px); }
-.ic-band-stats li { display:flex; flex-direction:column; max-width:20ch; }
-.ic-band-stats b { font-family:var(--font-display); font-weight:400; font-size:clamp(48px, 5.4vw, 76px); line-height:1; color:#fff; }
-.ic-band-stats span { font-size:14px; color:rgba(255,255,255,.82); }
 .ac-college.cream .ic-band .ic-programs { margin-top:0; }
 .ac-college.cream .ic-band .ic-programs li { border-color:rgba(255,255,255,.45); color:#fff; }
 
@@ -213,3 +205,13 @@
 .ic-light > .ic-exp:first-child { margin-top:0; position:relative; }
 .ic-light > .ic-exp:first-child::before { content:""; position:absolute; top:0; left:50%; transform:translateX(-50%);
   width:min(1240px - 2 * var(--pad), calc(100% - 2 * var(--pad))); height:1px; background:rgba(255,255,255,.25); }
+
+/* band layout: brand column (logo, label, links) | statement, programs, discount */
+.ic-band-inner { grid-template-columns:minmax(0, .75fr) minmax(0, 1.25fr); align-items:center; }
+.ic-band-brand { padding-right:clamp(0px, 3vw, 40px); border-right:1px solid rgba(255,255,255,.25); align-self:stretch; justify-content:center; }
+.ic-band-body { gap:var(--space-8); }
+.ac-college.cream .ic-band .ic-programs { margin-top:-8px; }
+@media (max-width:980px) {
+  .ic-band-inner { grid-template-columns:1fr; }
+  .ic-band-brand { border-right:0; padding-right:0; padding-bottom:var(--space-8); border-bottom:1px solid rgba(255,255,255,.25); }
+}
