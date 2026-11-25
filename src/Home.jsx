@@ -60,11 +60,9 @@ export default function Home({ returnTo = null }) {
         <Canastos />
         <Clases />
         <Golf />
-        {/* Enseñanza moves to its own Academia page. */}
-        {/* <Ensenanza /> */}
-        <Omar />
         {/* Iconic Sports Agency: college placement partner of the Academia */}
         <IconicHighlight />
+        <Omar />
         <Empresas />
         <Nosotros />
         <Transformacion />

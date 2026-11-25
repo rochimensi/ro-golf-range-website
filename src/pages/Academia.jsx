@@ -345,7 +345,7 @@ export default function Academia() {
               </p>
               <ol className="ac-hero-index">
                 <li><a href="#ensena" onClick={jump('ensena')}><span>01</span>Programa de enseñanza</a></li>
-                <li><a href="#college" onClick={jump('college')}><span>02</span>College Placement: Iconic Sports Agency</a></li>
+                <li><a href="#college" onClick={jump('college')}><span>02</span>College Placement por Iconic Sports Agency</a></li>
               </ol>
             </div>
             <Media m={MEDIA.hero} className="ac-hero-media ac-leaf" />

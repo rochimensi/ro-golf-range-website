@@ -154,10 +154,6 @@ function Experiences() {
   );
 }
 
-/* ---------- Academia page: College Placement, powered by Iconic ----------
-   The College Placement section (pages/Academia.jsx, on cream) shows <IconicBand /> (Iconic's red brand band:
-   logo, description, programs, discount) after its copy, and ends with <IconicPlacement />: the experiences carousel.
-   The WhatsApp CTA to Iconic lives in the page's closing CTA, next to Omar's (pages/Academia.jsx). */
 export function IconicPlacement() {
   return (
     <div className="ic-light">
@@ -194,8 +190,6 @@ export function IconicBand() {
   );
 }
 
-/* ---------- Home page: highlighted teaser (next to the Omar section) ----------
-   A compact banner in Iconic's red: a large Iconic logo | one-line pitch, WhatsApp and a link to the Academia page. */
 export function IconicHighlight() {
   return (
     <section id="iconic" className="vs cream ic-home" data-sec={100}>
@@ -205,11 +199,10 @@ export function IconicHighlight() {
             <Logo />
           </div>
           <div className="ic-hl-copy">
-            <h2 className="ic-hl-title">Del range a una beca de golf en EE.UU.</h2>
-            <p className="ic-hl-text">College Placement con Iconic Sports Agency, con descuento para alumnos de la Academia.</p>
+            <h2 className="ic-hl-title">De la Academia a una beca de golf en EE.UU.</h2>
+            <p className="ic-hl-text">College Placement con Iconic Sports Agency.</p>
             <div className="ic-hl-actions">
-              <a className="btn academia ic-cta-btn" href={ICONIC_WA} target="_blank" rel="noopener noreferrer"><WaIcon />Consultar por WhatsApp</a>
-              <a className="ic-link" {...linkTo('academia')}>Conocé el programa →</a>
+              <a className="btn academia ic-cta-btn" {...linkTo('academia')}>Conocé el programa →</a>
             </div>
           </div>
         </div>
