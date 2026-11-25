@@ -194,37 +194,24 @@ export function IconicBand() {
   );
 }
 
-/* ---------- Home page: highlighted teaser (next to the Omar section) ---------- */
+/* ---------- Home page: highlighted teaser (next to the Omar section) ----------
+   A compact banner in Iconic's red: a large Iconic logo | one-line pitch, WhatsApp and a link to the Academia page. */
 export function IconicHighlight() {
-  const santino = EXPERIENCES[0];
   return (
     <section id="iconic" className="vs cream ic-home" data-sec={100}>
       <div className="wrap">
         <div className="ic-hl" data-reveal>
+          <div className="ic-hl-brand">
+            <Logo />
+          </div>
           <div className="ic-hl-copy">
-            <div className="ic-hl-brand">
-              <Logo />
-              <span className="ic-hl-label">× Academia Omar Peralta</span>
-            </div>
-            <h2 className="ic-hl-title">Del range a una <span className="gold-text">beca de golf</span> en Estados Unidos</h2>
-            <p>
-              La Academia Omar Peralta se une a <b>Iconic Sports Agency</b>, la agencia que acompaña a jóvenes golfistas
-              en todo el proceso de College Placement: reclutamiento, entrevistas con coaches, admisión y beca universitaria.
-            </p>
-            <IconicDiscount />
+            <h2 className="ic-hl-title">Del range a una beca de golf en EE.UU.</h2>
+            <p className="ic-hl-text">College Placement con Iconic Sports Agency, con descuento para alumnos de la Academia.</p>
             <div className="ic-hl-actions">
               <a className="btn academia ic-cta-btn" href={ICONIC_WA} target="_blank" rel="noopener noreferrer"><WaIcon />Consultar por WhatsApp</a>
-              <a className="ic-link" {...linkTo('academia')}>Conocé el programa en la Academia →</a>
+              <a className="ic-link" {...linkTo('academia')}>Conocé el programa →</a>
             </div>
           </div>
-          <figure className="ic-hl-ph">
-            <img src={santino.photo} alt={santino.name} loading="lazy" width="400" height="400" />
-            <figcaption>
-              <span className="ic-card-badge">Alumno de la Academia</span>
-              <b>{santino.name}</b>
-              <span>Beca en {santino.uni}</span>
-            </figcaption>
-          </figure>
         </div>
       </div>
     </section>
