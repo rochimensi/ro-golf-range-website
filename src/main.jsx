@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import App from './App.jsx';
 import { LEGACY_HASHES } from './route.js';
+import { trackContactClicks } from './analytics.js';
 import './styles.css';
 
 // Every load (including a refresh) starts at the top, on the hero, with the putt ready to play:
@@ -17,3 +18,5 @@ const container = document.getElementById('root');
 const root = createRoot(container);
 flushSync(() => root.render(<App />));
 container.removeAttribute('data-prerendered');
+
+trackContactClicks();
